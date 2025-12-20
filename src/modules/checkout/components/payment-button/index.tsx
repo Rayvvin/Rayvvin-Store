@@ -79,7 +79,7 @@ const PayStackPaymentButton = ({
   const total = cart?.total || 0
   const email = cart?.email || ""
   const currency =
-    cart?.region.currency_code.toUpperCase() === "NGN" ? "NGN" : "NGN" || "NGN"
+    cart?.region.currency_code.toUpperCase() === "NGN" ? "NGN" : "NGN"
 
   return (
     <PaystackButton

@@ -39,7 +39,7 @@ const RelatedProducts = ({ product }: RelatedProductsProps) => {
     }
 
     if (relatedProductIds && relatedProductIds.length > 0) {
-      params.id = relatedProductIds
+      params.id = relatedProductIds.filter((id): id is string => id !== null)
     }
 
     params.is_giftcard = false
