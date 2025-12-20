@@ -128,9 +128,14 @@ const Nav = () => {
           <span className="text-sm text-white">Welcome to Rayvvin!</span>
         </div>
         <div className="flex items-center gap-4 text-white">
-          <a href="#" className="text-sm hover:underline">
-            Deliveries Supported within the UK
-          </a>
+            {process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true' && (
+              <span className="text-sm text-yellow-200">Site Under Maintenance</span>
+            )}
+            {process.env.NEXT_PUBLIC_MAINTENANCE_MODE !== 'true' && (
+            <a href="#" className="text-sm hover:underline">
+              Deliveries Supported within the UK
+            </a>
+            )}
           |
           <a href="#" className="text-sm hover:underline">
             Track your order

@@ -10,6 +10,8 @@ import { useInfiniteQuery } from "@tanstack/react-query"
 import ProductPreview from "../product-preview"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import { getProductsList } from "@lib/data"
+import { useRelatedProductIds } from "@lib/hooks/use-related-product-ids"
+
 
 type RelatedProductsProps = {
   product: PricedProduct
@@ -17,6 +19,9 @@ type RelatedProductsProps = {
 
 const RelatedProducts = ({ product }: RelatedProductsProps) => {
   const { cart } = useCart()
+
+  const { data: relatedProductIds } = useRelatedProductIds(product)
+  console.log("Related product IDs:", relatedProductIds)
 
   const queryParams: StoreGetProductsParams = useMemo(() => {
     const params: StoreGetProductsParams = {}
@@ -33,10 +38,14 @@ const RelatedProducts = ({ product }: RelatedProductsProps) => {
       params.tags = product.tags.map((t) => t.value)
     }
 
+    if (relatedProductIds && relatedProductIds.length > 0) {
+      params.id = relatedProductIds
+    }
+
     params.is_giftcard = false
 
     return params
-  }, [product, cart?.id])
+  }, [product, cart?.id, relatedProductIds])
 
   const { data, hasNextPage, fetchNextPage, isLoading, isFetchingNextPage } =
     useInfiniteQuery(
@@ -62,7 +71,7 @@ const RelatedProducts = ({ product }: RelatedProductsProps) => {
       <div className="flex flex-row justify-center lg:justify-between xl:justify-between w-full flex-nowrap overflow-x-auto min-w-80 max-w-full">
         <div className="flex flex-col items-center lg:items-start mb-4">
           <span className="text-base-regular text-gray-600 mb-0 ms-1 text-center lg:text-start">
-            Related
+            Similar
           </span>
           <p className="text-[23px] xs:text-[23px] sm:text-[26px] font-bold text-gray-900 max-w-lg mb-2 lg:whitespace-nowrap">
             Products
@@ -83,6 +92,11 @@ const RelatedProducts = ({ product }: RelatedProductsProps) => {
               <SkeletonProductPreview />
             </li>
           ))}
+        {!isLoading && !previews.length && (
+          <li className="col-span-2 sm:col-span-4 md:col-span-6 text-center py-8">
+            <p className="text-gray-600">No similar products found</p>
+          </li>
+        )}
         {isFetchingNextPage &&
           repeat(getNumberOfSkeletons(data?.pages)).map((index) => (
             <li key={index}>

@@ -1,5 +1,5 @@
 import { Popover, Transition } from "@headlessui/react"
-import React, { useState, useEffect, Fragment, FormEvent } from "react"
+import React, { useState, useEffect, Fragment, FormEvent, useMemo } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { StoreGetProductsParams } from "@medusajs/medusa"
@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons"
 import CartDropdown from "../cart-dropdown" // adjust this import as needed
 import InfiniteProducts from "@modules/products/components/infinite-products"
+import { useHybridSearch } from "@lib/hooks/use-hybrid-search"
 
 interface Product {
   id: string
@@ -22,32 +23,32 @@ interface Product {
 
 const FullSearchDropdown = () => {
   const [open, setOpen] = useState(false)
-  const [params, setParams] = useState<StoreGetProductsParams>({
-    // category_id: product_categories?.map((c) => c.id),
-    // collection_id: collections?.map((c) => c.id),
-    // type_id: product_types?.map((c) => c.id),
-    // tags: product_tags?.map((c) => c.value)
-  })
   const [query, setQuery] = useState("")
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(false)
   const { push } = useRouter()
 
-  // Simulate product search on submit
-  const handleSearch = (query) => {
-    setParams({
-      q: query,
-    })
-  }
+  const { data: searchProductIds } = useHybridSearch(query)
+
+  const params: StoreGetProductsParams = useMemo(() => {
+    const params: StoreGetProductsParams = {}
+
+    if (searchProductIds && searchProductIds.length > 0) {
+      params.id = searchProductIds
+    } else if (query.trim()) {
+      // Fallback to regular search if no hybrid results
+      params.q = query.trim()
+    }
+
+    return params
+  }, [query, searchProductIds])
 
   useEffect(() => {
-    if (query) {
+    if (query.trim()) {
       if (!open) {
         setOpen(true)
       }
-      handleSearch(query)
     } else {
-      handleSearch("")
       setOpen(false)
     }
   }, [query])
