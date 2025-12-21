@@ -4,7 +4,7 @@ import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 
 export const useRelatedProductIds = (product: PricedProduct) => {
   const supabase = createClient(
-    process.env.NEXT_PUBLIC_BASE_URL!,
+    process.env.NEXT_PUBLIC_VITE_BASE_URL!,
     process.env.NEXT_PUBLIC_ANON_KEY!
   )
 
