@@ -1,16 +1,10 @@
 "use client"
 
-import UnderlineLink from "@modules/common/components/underline-link"
-import { useInfiniteQuery } from "@tanstack/react-query"
-import { useCart } from "medusa-react"
-import Image from "next/image"
-import Link from "next/link"
 import { useEffect, useState } from "react"
-import { useInView } from "react-intersection-observer"
-import { Splide, SplideSlide } from "splide-nextjs/react-splide"
-import "splide-nextjs/splide/dist/css/themes/splide-default.min.css"
+import Image from "next/image"
+import { FaBolt } from "react-icons/fa"
 
-const CountdownTimer = ({ timeString, style }) => {
+const CountdownTimer = ({ timeString }) => {
   const [timeLeft, setTimeLeft] = useState(0)
 
   useEffect(() => {
@@ -33,97 +27,110 @@ const CountdownTimer = ({ timeString, style }) => {
     const hours = String(Math.floor(time / 3600)).padStart(2, "0")
     const minutes = String(Math.floor((time % 3600) / 60)).padStart(2, "0")
     const seconds = String(time % 60).padStart(2, "0")
-    return `${hours}:${minutes}:${seconds}`
+    return { hours, minutes, seconds }
   }
 
+  const { hours, minutes, seconds } = formatTime(timeLeft)
+
   return (
-    <div className="flex space-x-2 text-center">
-      {formatTime(timeLeft)
-        .split(":")
-        .map((unit, index) => (
-          <div key={index} className="flex flex-col items-center">
-            {/* <div className={`text-xs capitalize text-[#2c7865] ${style}`}>
-              {["Hours", "Minutes", "Seconds"][index]}
-            </div> */}
-            <div
-              className={`text-sm font-bold text-[#2c7865] py-1 pb-1 px-1 rounded ${style}`}
-            >
-              {unit}
-              {["h", "m", "s"][index]}
-            </div>
-          </div>
-        ))}
+    <div className="flex items-center gap-x-1 font-mono">
+      {/* Hours */}
+      <div className="flex items-center gap-x-1">
+        <div className="bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1 shadow-md">
+          <span className="text-white text-xs md:text-sm font-extrabold tracking-tight">
+            {hours}
+          </span>
+        </div>
+        <span className="text-[10px] md:text-xs font-bold text-neutral-800 uppercase">h</span>
+      </div>
+      
+      <span className="text-neutral-800 font-extrabold text-xs px-0.5">:</span>
+
+      {/* Minutes */}
+      <div className="flex items-center gap-x-1">
+        <div className="bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1 shadow-md">
+          <span className="text-white text-xs md:text-sm font-extrabold tracking-tight">
+            {minutes}
+          </span>
+        </div>
+        <span className="text-[10px] md:text-xs font-bold text-neutral-800 uppercase">m</span>
+      </div>
+
+      <span className="text-neutral-800 font-extrabold text-xs px-0.5">:</span>
+
+      {/* Seconds */}
+      <div className="flex items-center gap-x-1">
+        <div className="bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1 shadow-md">
+          <span className="text-white text-xs md:text-sm font-extrabold tracking-tight">
+            {seconds}
+          </span>
+        </div>
+        <span className="text-[10px] md:text-xs font-bold text-neutral-800 uppercase">s</span>
+      </div>
     </div>
   )
 }
 
 const CustomDeals = () => {
-  const { cart } = useCart()
-  const { ref, inView } = useInView()
-
   return (
-    <div className="relative bg-[#FFB447] text-white rounded-lg overflow-hidden mx-0 md:mx-0 lg:mx-0 xl:mx-0 mb-4 w-full h-[128px]">
-      {/* Background Image */}
-      {/* <div className="absolute inset-0">
-        <Image
-          src='/rayvvin_pngs/Component 2.png'
-          alt="Background Image"
-          fill
-          className="object-cover opacity-60"
-        />
-      </div> */}
+    <div className="relative w-full h-[140px] md:h-[180px] rounded-2xl bg-gradient-to-r from-[#FFC247] via-[#FFD275] to-[#E08B00] overflow-hidden shadow-md border border-white/20 mb-8 transition-transform duration-300 hover:shadow-lg">
+      
+      {/* Glassy Background Circles */}
+      <div className="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none" />
+      <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-white/20 blur-2xl pointer-events-none" />
+      
+      {/* Mesh grid overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-black/5 pointer-events-none" />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-row items-start justify-between p-6 md:p-4 lg:p-8 space-y-6 h-[400px] px-4 md:px-8 lg:px-10 xl:px-20 space-x-1 lg:space-x-4 ">
-        <Image
-          src="/rayvvin_pngs/image 10.png"
-          alt="Background Image"
-          width={171}
-          height={201}
-          className="object-cover w-[64px] md:w-[171px] relative -bottom-[55px] md:bottom-auto"
-        />
-        <div className="flex flex-col items-center relative bottom-6 text-black">
-          <h2 className="text-center text-lg md:text-xl lg:text-2xl font-bold">
-            Flash Sales!
-          </h2>
-          <div className="text-center text-sm flex items-center break-keep ">
-            Ends in:
-            <CountdownTimer timeString={"2:00:00"} style="text-black" />
+      {/* Content Layout */}
+      <div className="absolute inset-0 flex items-center justify-between px-4 md:px-12 z-10">
+        
+        {/* Left Graphics */}
+        <div className="relative w-16 md:w-36 h-full flex items-end pb-1">
+          <Image
+            src="/rayvvin_pngs/image 10.png"
+            alt="Left Graphic"
+            width={171}
+            height={201}
+            className="object-contain max-h-[85%] w-auto select-none pointer-events-none transform hover:scale-105 transition-transform duration-500"
+            priority
+            unoptimized
+          />
+        </div>
+
+        {/* Middle Text and Timer */}
+        <div className="flex flex-col items-center justify-center text-center gap-y-2">
+          <div className="flex items-center gap-x-2">
+            <span className="animate-pulse bg-neutral-900 text-[#FFC247] p-1.5 rounded-full shadow-md">
+              <FaBolt className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
+            </span>
+            <h2 className="text-lg md:text-2xl font-black text-neutral-900 uppercase tracking-wider drop-shadow-sm">
+              Flash Sales!
+            </h2>
+          </div>
+          
+          <div className="flex items-center gap-x-2 bg-white/30 backdrop-blur-md rounded-xl px-3 py-1.5 border border-white/25 shadow-sm">
+            <span className="text-[10px] md:text-xs font-bold text-neutral-900 uppercase tracking-widest">
+              Ends In:
+            </span>
+            <CountdownTimer timeString="02:00:00" />
           </div>
         </div>
-        <Image
-          src="/rayvvin_pngs/image 12.png"
-          alt="Background Image"
-          width={142}
-          height={111}
-          className="object-cover w-[53px] md:w-[142px] relative -bottom-[40px] md:bottom-auto"
-        />
-        {/* <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-          Enhance Your Shopping Experience
-        </h2>
-        <p className="text-lg md:text-xl lg:text-2xl">
-          <CountdownTimer timeString={'2:00:00'} style="!text-white" />
-        </p>
-        <Link
-          href="/categories"
-          className="inline-block bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded-lg transition"
-        >
-          Buy Now!
-        </Link> */}
-      </div>
 
-      {/* Overlay Icons */}
-      {/* <div className="absolute right-0 bottom-0 flex flex-col items-center space-y-2 p-4">
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon1.svg" alt="Icon 1" width={24} height={24} />
+        {/* Right Graphics */}
+        <div className="relative w-16 md:w-32 h-full flex items-end justify-end pb-1">
+          <Image
+            src="/rayvvin_pngs/image 12.png"
+            alt="Right Graphic"
+            width={142}
+            height={111}
+            className="object-contain max-h-[80%] w-auto select-none pointer-events-none transform hover:scale-105 transition-transform duration-500"
+            priority
+            unoptimized
+          />
         </div>
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon2.svg" alt="Icon 2" width={24} height={24} />
-        </div>
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon3.svg" alt="Icon 3" width={24} height={24} />
-        </div>
-      </div> */}
+
+      </div>
     </div>
   )
 }

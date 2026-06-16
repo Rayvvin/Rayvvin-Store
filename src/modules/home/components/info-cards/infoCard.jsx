@@ -1,43 +1,37 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import React from "react"
 
-const InfoCard = (props) => {
-  const { region, color } = props
+const InfoCard = ({ region, color }) => {
+  const IconComponent = region?.icon
+
   return (
-    <div
-      className="text-base-regular mt-2 p-4 flex flex-col md:flex-row justify-center md:justify-start items-center rounded-md min-h-full md:min-h-24 shadow-card "
-      style={{
-        // background: "rgba(255, 255, 255, 0.19)",
-        borderRadius: "12px",
-        // boxShadow: "0 4px 30px rgba(255, 255, 255, 0.1)",
-        // backdropFilter: "blur(9.7px)",
-        // border: "1px solid rgba(255, 255, 255, 0.3)",
-      }}
-    >
+    <div className="bg-white border border-neutral-100 rounded-2xl p-4 md:p-5 flex flex-col md:flex-row items-center gap-3 md:gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:border-neutral-200 hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all duration-300 min-h-full">
       {region ? (
-        <div
-          className="relative inline-flex items-center justify-center w-14 h-14 overflow-hidden rounded-full dark:bg-gray-600 m-1 dark:ring-gray-500 p-1 bg-gray-100"
-          // style={{ background: color }}
+        <div 
+          className="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center text-sm font-bold shadow-sm"
+          style={{ 
+            backgroundColor: `${color}15`, 
+            color: color 
+          }}
         >
-          <span className="font-bold text-2xl">
-            {region && region.icon ? <region.icon /> : "J&L"}
-          </span>
+          {IconComponent ? <IconComponent className="w-5 h-5" /> : "V"}
         </div>
       ) : (
-        <div className="rounded-full p-8 animate-pulse bg-gray-100"></div>
+        <div className="w-11 h-11 rounded-xl animate-pulse bg-neutral-100 flex-shrink-0" />
       )}
-      <div className="my-2 px-2 flex items-center md:items-start justify-around flex-col">
-        <h1 className="text-base text-center font-semibold">
-          {region && region.name ? region.name : "Metric"}
-        </h1>
-        {region && region.value ? (
-          <span className="text-base-regular justify-center text-center">{region.value}</span>
+      
+      <div className="flex flex-col items-center md:items-start text-center md:text-left gap-y-0.5 w-full min-w-0">
+        <h4 className="text-[10px] text-neutral-400 font-extrabold uppercase tracking-widest truncate w-full">
+          {region?.name || "Metric"}
+        </h4>
+        {region?.value ? (
+          <div className="text-xs md:text-sm font-bold text-neutral-800 line-clamp-2 leading-tight w-full">
+            {region.value}
+          </div>
         ) : (
-          <div className="w-20 h-6 animate-pulse bg-gray-100"></div>
+          <div className="w-16 h-4 animate-pulse bg-neutral-100 rounded mt-1" />
         )}
-
-        {/* <div></div> */}
       </div>
     </div>
   )

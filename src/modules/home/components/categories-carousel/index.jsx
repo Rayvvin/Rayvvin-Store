@@ -176,12 +176,11 @@ const CategoriesCarousel = (props) => {
                             ? `/${c.handle}`
                             : `/${c.handle}/products`
                         }
-                        className="flex flex-col justify-center items-center"
+                        className="flex flex-col justify-center items-center group"
                         key={i}
                       >
                         <div
-                          class="flex flex-col max-w-full w-[78px] sm:w-[120px] aspect-[1/1]  rounded-full shadow-sm px-4 py-3 border-1 hover:border-[#008ECC] justify-center items-center"
-                          // style={{ background: discounts[i].bg_color }}
+                          className="flex flex-col max-w-full w-[78px] sm:w-[120px] aspect-[1/1] rounded-full px-4 py-3 border border-neutral-100 transition-all duration-300 group-hover:scale-105 justify-center items-center"
                           style={{ background: "#F5F5F5" }}
                         >
                           <div
@@ -318,12 +317,11 @@ const CategoriesCarousel = (props) => {
                   return (
                     <Link
                       href={`/${c.handle}`}
-                      className="flex flex-col justify-center items-center"
+                      className="flex flex-col justify-center items-center group"
                       key={i}
                     >
                       <div
-                        class="flex flex-col max-w-full w-[78px] sm:w-[120px] aspect-[1/1]  rounded-full shadow-sm px-4 py-3 border-1 hover:border-[#008ECC] justify-center items-center"
-                        // style={{ background: discounts[i].bg_color }}
+                        className="flex flex-col max-w-full w-[78px] sm:w-[120px] aspect-[1/1] rounded-full px-4 py-3 border border-neutral-100 transition-all duration-300 group-hover:scale-105 justify-center items-center"
                         style={{ background: "#F5F5F5" }}
                       >
                         <div

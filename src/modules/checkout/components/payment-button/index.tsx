@@ -59,6 +59,10 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({ paymentSession }) => {
       return (
         <PayPalPaymentButton notReady={notReady} session={paymentSession} />
       )
+    case "coinbase":
+      return (
+        <CoinbasePaymentButton notReady={notReady} session={paymentSession} />
+      )
     default:
       return <Button className="!bg-[#CCCCCC] !border-[#CCCCCC] rounded-lg text-black" disabled>Select a payment method</Button>
   }
@@ -281,6 +285,33 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
   return (
     <Button disabled={submitting || notReady} onClick={handlePayment}>
       {submitting ? <Spinner /> : "Checkout"}
+    </Button>
+  )
+}
+
+const CoinbasePaymentButton = ({
+  session,
+  notReady,
+}: {
+  session: PaymentSession
+  notReady: boolean
+}) => {
+  const [submitting, setSubmitting] = useState(false)
+
+  const handlePayment = () => {
+    setSubmitting(true)
+    const redirectUrl = (session.data.hosted_url || session.data.checkout_url || session.data.url) as string;
+    if (redirectUrl) {
+      window.location.href = redirectUrl;
+    } else {
+      console.error("Coinbase URL not found in session data", session.data);
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <Button disabled={submitting || notReady} onClick={handlePayment} className="!bg-[#0052FF] !border-[#0052FF] hover:!bg-[#0045D8] text-white">
+      {submitting ? <Spinner /> : "Pay with Coinbase"}
     </Button>
   )
 }

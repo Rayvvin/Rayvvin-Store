@@ -1,58 +1,38 @@
-// 'use client'
+import { Dialog, Transition } from "@headlessui/react"
 import { StoreGetProductsParams } from "@medusajs/medusa"
 import clsx from "clsx"
 import {
   useCollections,
   useProductCategories,
-  useProducts,
   useProductTags,
   useProductTypes,
 } from "medusa-react"
-import { ChangeEvent, useEffect, useState } from "react"
+import React, { ChangeEvent, useState, Fragment } from "react"
 import MultiRangeSlider from "@modules/home/components/multi-range-slider"
 import StarRatingComponent from "react-star-rating-component"
-import { faBars, faClose, faFilter } from "@fortawesome/free-solid-svg-icons"
+import { faClose, faFilter } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+
 type RefinementListProps = {
   refinementList: StoreGetProductsParams
   setRefinementList: (refinementList: StoreGetProductsParams) => void
   categories?: any
 }
 
-type SearchParamProps = {
-  searchParams: Record<string, string> | null | undefined
-}
-
 const RefinementList = ({
   refinementList,
   setRefinementList,
-  categories,
 }: RefinementListProps) => {
-  const { collections, isLoading } = useCollections()
+  const { collections } = useCollections()
   const { product_categories } = useProductCategories({ expand: "products" })
-  const { product_types } = useProductTypes()
-  const { product_tags } = useProductTags()
-  const { products } = useProducts()
   const [openModal, setOpenModal] = useState(false)
-
-  useEffect(() => {
-    if (refinementList) {
-      console.log(refinementList)
-    }
-  }, [refinementList])
-
-  // useEffect(() => {
-  //   console.log(openModal)
-  // }, [openModal])
 
   const handleCollectionChange = (
     e: ChangeEvent<HTMLInputElement>,
     id: string
   ) => {
     const { checked } = e.target
-
     const collectionIds = refinementList.collection_id || []
-
     const exists = collectionIds.includes(id)
 
     if (checked && !exists) {
@@ -60,7 +40,6 @@ const RefinementList = ({
         ...refinementList,
         collection_id: [...collectionIds, id],
       })
-
       return
     }
 
@@ -69,11 +48,8 @@ const RefinementList = ({
         ...refinementList,
         collection_id: collectionIds.filter((c) => c !== id),
       })
-
       return
     }
-
-    return
   }
 
   const handleCategoryChange = (
@@ -81,9 +57,7 @@ const RefinementList = ({
     id: string
   ) => {
     const { checked } = e.target
-
     const categoryIds = refinementList.category_id || []
-
     const exists = categoryIds.includes(id)
 
     if (checked && !exists) {
@@ -91,7 +65,6 @@ const RefinementList = ({
         ...refinementList,
         category_id: [...categoryIds, id],
       })
-
       return
     }
 
@@ -100,62 +73,21 @@ const RefinementList = ({
         ...refinementList,
         category_id: categoryIds.filter((c) => c !== id),
       })
-
       return
     }
-
-    return
-  }
-
-  const handleTypeChange = (e: ChangeEvent<HTMLInputElement>, id: string) => {
-    const { checked } = e.target
-
-    const typeIds = refinementList.type_id || []
-
-    const exists = typeIds.includes(id)
-
-    if (checked && !exists) {
-      setRefinementList({
-        ...refinementList,
-        type_id: [...typeIds, id],
-      })
-
-      return
-    }
-
-    if (!checked && exists) {
-      setRefinementList({
-        ...refinementList,
-        type_id: typeIds.filter((c) => c !== id),
-      })
-
-      return
-    }
-
-    return
   }
 
   return (
-    <div
-    // className="sticky top-2.5 inset-x-0 group"
-    >
-      <div className="px-8 py-4  small:pr-2 small:pl-4 small:min-w-[250px] shadow-sm hidden flex-col h-full p-4 m-2 bg-white rounded-md space-y-4 lg:flex">
-        <div className="flex w-full justify-between items-center">
-          {/* <input
-              type="text"
-              placeholder="Search essentials, groceries, and more..."
-              class="w-9/12 py-2 px-4 rounded-md bg-[#F3F9FB]"
-            /> */}
-
-          <form className="max-w-md w-full rounded-md ">
-            <label
-              htmlFor="default-search"
-              className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
-            >
-              Search
-            </label>
-            <div className="relative bg-[#F3F9FB] rounded-lg">
-              <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+    <div className="w-full">
+      {/* =========================================================================
+          DESKTOP FILTER PANEL
+          ========================================================================= */}
+      <div className="w-full bg-white border border-neutral-100 rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.01)] hidden lg:flex flex-col space-y-6">
+        {/* Search Header */}
+        <div className="w-full">
+          <form className="w-full">
+            <div className="relative bg-[#F3F9FB] rounded-xl border border-neutral-100 focus-within:ring-2 focus-within:ring-[#3D8B7A]/20 transition-all">
+              <div className="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
                 <svg
                   className="w-4 h-4 text-[#3D8B7A]"
                   aria-hidden="true"
@@ -165,497 +97,394 @@ const RefinementList = ({
                 >
                   <path
                     stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
                     d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
                   />
                 </svg>
               </div>
               <input
                 type="search"
-                id="default-search"
-                className="block w-full p-3 ps-10 text-sm text-gray-900 border-0 rounded-lg bg-[#F3F9FB] focus:border-[#F3F9FB]"
-                placeholder="Search Products"
-                value={refinementList.q}
+                className="block w-full p-3.5 ps-11 text-xs text-gray-900 border-0 rounded-xl bg-transparent focus:outline-none placeholder-gray-400"
+                placeholder="Search products..."
+                value={refinementList.q || ""}
                 onChange={(e) => {
                   setRefinementList({
                     ...refinementList,
                     q: e.target.value,
                   })
                 }}
-                required
               />
             </div>
           </form>
         </div>
-        <div className="flex w-full justify-between items-center">
-          <span className="text-sm font-bold text-[#595959]">Filter By:</span>
+
+        <div className="flex w-full justify-between items-center border-b border-neutral-100 pb-2">
+          <span className="text-xs font-bold text-neutral-800 uppercase tracking-widest">Filter By</span>
+          {(refinementList.q || refinementList.category_id || refinementList.collection_id) && (
+            <button
+              onClick={() => setRefinementList({})}
+              className="text-[10px] font-bold text-emerald-600 hover:text-emerald-700 uppercase tracking-wider transition-colors"
+            >
+              Clear All
+            </button>
+          )}
         </div>
-        <div className="flex-col px-4 space-y-4">
-          <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-            <span className="text-sm mb-4 text-[#595959]">Categories</span>
-            <ul className="text-base-regular flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-              {product_categories
-                ?.filter((cat) => {
-                  return refinementList.category_id?.includes(cat.id)
-                })
-                .map((c) => (
-                  <li key={c.id}>
-                    <label className="flex items-center justify-between gap-x-2">
+
+        {/* Categories Section */}
+        <div className="flex flex-col gap-y-3">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Categories</span>
+          <ul className="text-xs flex flex-col gap-y-2.5 px-1 max-h-48 overflow-y-auto scrollbar-thin">
+            {product_categories?.map((c) => {
+              const isChecked = refinementList.category_id?.includes(c.id)
+              return (
+                <li key={c.id}>
+                  <label className="flex items-center justify-between gap-x-2 cursor-pointer group">
+                    <div className="flex items-center gap-x-2.5">
                       <input
                         type="checkbox"
-                        defaultChecked={refinementList.category_id?.includes(
-                          c.id
-                        )}
+                        checked={isChecked || false}
                         onChange={(e) => handleCategoryChange(e, c.id)}
-                        className="accent-[#3D8B7A] hidden"
+                        className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A] focus:ring-[#3D8B7A]"
                       />
-                      <p
-                        className={`${clsx("text-xs", {
-                          "text-[#3D8B7A]":
-                            refinementList.category_id?.includes(c.id),
-                        })}`}
-                      >
+                      <span className={clsx("transition-colors text-xs", {
+                        "text-[#3D8B7A] font-semibold": isChecked,
+                        "text-neutral-500 hover:text-neutral-900": !isChecked
+                      })}>
                         {c.name}
-                      </p>
-
-                      {c.products && (
-                        <span
-                          className={clsx(
-                            "inline-flex bg-[#E2EEEB] text-[#3D8B7A] text-sx me-2 px-2 py-0 rounded-full items-center",
-                            {
-                              "!bg-[#3D8B7A] text-white":
-                                refinementList.category_id?.includes(c.id),
-                            }
-                          )}
-                        >
-                          {c.products.length}
-                        </span>
-                      )}
-                    </label>
-                  </li>
-                ))}
-            </ul>
-          </div>
-          <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-            <span className="text-sm mb-4 text-[#595959]">Collections</span>
-            <ul className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-              {collections?.map((c) => (
-                <li key={c.id}>
-                  <label className="flex items-center gap-x-2">
-                    <input
-                      type="checkbox"
-                      defaultChecked={refinementList.collection_id?.includes(
-                        c.id
-                      )}
-                      onChange={(e) => handleCollectionChange(e, c.id)}
-                      className="accent-[#3D8B7A]"
-                    />
-                    {c.title}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-          <span className="text-sm mb-4 font-bold text-[#595959]">
-            Product Types
-          </span>
-          <ul className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-            {product_types?.map((c) => (
-              <li key={c.id}>
-                <label className="flex items-center gap-x-2">
-                  <input
-                    type="checkbox"
-                    defaultChecked={refinementList.type_id?.includes(c.id)}
-                    onChange={(e) =>
-                      setRefinementList({
-                        ...refinementList,
-                        type_id: e.target.checked
-                          ? [...(refinementList.type_id || []), c.id]
-                          : refinementList.type_id?.filter((id) => id !== c.id),
-                      })
-                    }
-                    className="accent-[#3D8B7A]"
-                  />
-                  {c.value}
-                </label>
-              </li>
-            ))}
-          </ul>
-        </div> */}
-          <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-            <span className="text-sm mb-4 text-[#595959]">
-              Discount Percentage
-            </span>
-            <ul className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 space-y-1 px-2">
-              {[10, 20, 30, 40, 50].reverse()?.map((c) => (
-                <li key={c}>
-                  <label className="flex justify-between items-center gap-x-2">
-                    {/* <input
-                    type="checkbox"
-                    defaultChecked={refinementList.category_id?.includes(c.id)}
-                    onChange={(e) => handleCategoryChange(e, c.id)}
-                    className="accent-[#3D8B7A] hidden"
-                  /> */}
-                    <p
-                      className={`${clsx("text-xs", {
-                        // "text-[#3D8B7A]": refinementList.category_id?.includes(
-                        //   c.id
-                        // ),
-                      })}`}
-                    >
-                      {c}% or more
-                    </p>
-
-                    {c && (
-                      <span
-                        className={clsx(
-                          "inline-flex bg-[#E2EEEB] text-[#3D8B7A] text-sx me-2 px-2 py-0 rounded-full items-center"
-                          // {
-                          //   "!bg-[#3D8B7A] text-white":
-                          //     refinementList.category_id?.includes(c.id),
-                          // }
-                        )}
-                      >
-                        {c}
+                      </span>
+                    </div>
+                    {c.products && (
+                      <span className={clsx("text-[9px] font-bold px-2 py-0.5 rounded-full", {
+                        "bg-[#3D8B7A] text-white": isChecked,
+                        "bg-[#E2EEEB] text-[#3D8B7A]": !isChecked
+                      })}>
+                        {c.products.length}
                       </span>
                     )}
                   </label>
                 </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-            <span className="text-sm mb-4 text-[#595959]">Rating</span>
-            <ul className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 space-y-1 px-2">
-              {[1, 2, 3, 4, 5].reverse()?.map((c) => (
-                <li key={c}>
-                  <label className="flex justify-start items-center gap-x-2">
+              )
+            })}
+          </ul>
+        </div>
+
+        {/* Collections Section */}
+        <div className="flex flex-col gap-y-3 border-t border-neutral-100 pt-5">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Collections</span>
+          <ul className="text-xs flex flex-col gap-y-2.5 px-1 max-h-48 overflow-y-auto scrollbar-thin">
+            {collections?.map((c) => {
+              const isChecked = refinementList.collection_id?.includes(c.id)
+              return (
+                <li key={c.id}>
+                  <label className="flex items-center gap-x-2.5 cursor-pointer group">
                     <input
                       type="checkbox"
-                      // defaultChecked={refinementList.category_id?.includes(c.id)}
-                      // onChange={(e) => handleCategoryChange(e, c.id)}
-                      className="accent-[#3D8B7A]"
+                      checked={isChecked || false}
+                      onChange={(e) => handleCollectionChange(e, c.id)}
+                      className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A] focus:ring-[#3D8B7A]"
                     />
-
-                    <StarRatingComponent
-                      name="rate2"
-                      editing={false}
-                      starCount={c}
-                      value={3}
-                      renderStarIcon={() => (
-                        <i style={{ fontStyle: "normal", fontSize: "16px" }}>
-                          ★
-                        </i>
-                      )}
-                      starColor={"#FFB447"}
-                      // emptyStarColor={"transparent"}
-                    />
+                    <span className={clsx("transition-colors text-xs", {
+                      "text-[#3D8B7A] font-semibold": isChecked,
+                      "text-neutral-500 hover:text-neutral-900": !isChecked
+                    })}>
+                      {c.title}
+                    </span>
                   </label>
                 </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-            <span className="text-sm mb-4 text-[#595959]">Price</span>
-            <div className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-              <MultiRangeSlider min={0} max={1000} />
-            </div>
-          </div>
+              )
+            })}
+          </ul>
         </div>
-      </div>
-      <div className="px-4 py-4  small:pr-2 small:pl-4 small:min-w-[250px] shadow-sm flex flex-col h-full p-4 m-2 bg-white rounded-md space-y-4 lg:hidden">
-        <div className="flex gap-x-4 small:flex-col small:gap-y-4 justify-between items-center">
-          <div className="flex w-full justify-between items-center">
-            {/* <input
-              type="text"
-              placeholder="Search essentials, groceries, and more..."
-              class="w-9/12 py-2 px-4 rounded-md bg-[#F3F9FB]"
-            /> */}
 
-            <form className="max-w-md w-full rounded-md ">
-              <label
-                htmlFor="default-search"
-                className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
-              >
-                Search
-              </label>
-              <div className="relative bg-[#F3F9FB] rounded-lg">
-                <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                  <svg
-                    className="w-4 h-4 text-[#3D8B7A]"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
-                    />
-                  </svg>
-                </div>
-                <input
-                  type="search"
-                  id="default-search"
-                  className="block w-full p-4 ps-10 text-sm text-gray-900 border-0 rounded-lg bg-[#F3F9FB] focus:border-[#F3F9FB]"
-                  placeholder="Search essentials, groceries, and more..."
-                  value={refinementList.q}
-                  onChange={(e) => {
-                    setRefinementList({
-                      ...refinementList,
-                      q: e.target.value,
-                    })
-                  }}
-                  required
-                />
-              </div>
-            </form>
-            {/* <button
-              type="submit"
-              className="text-white absolute end-2.5 bottom-2.5 bg-transparent  font-medium rounded-lg text-sm px-4 py-2"
-            >
-              <FontAwesomeIcon icon={faBars} color="#3D8B7A" />
-            </button> */}
-          </div>
-          <div className="block md:flex md:space-x-4">
-            <button
-              data-modal-target="small-modal"
-              data-modal-toggle="small-modal"
-              className="block w-fit md:w-auto font-medium rounded-lg text-sm px-5 py-3 text-center bg-[#3D8B7A]"
-              type="button"
-              // onClick={() => setOpenModal(!openModal)}
-              onClick={() => {
-                const modal = document.getElementById("small-modal")
-                // modal?.classList.toggle("hidden")
-                console.log(openModal)
-                setOpenModal(!openModal)
-              }}
-            >
-              <FontAwesomeIcon icon={faFilter} color="#ffffff" />
-            </button>
-            {openModal && (
-              <div
-                id="small-modal"
-                tabIndex={-1}
-                className="fixed backdrop-blur-sm flex justify-center items-center top-0 left-0 right-0 w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full"
-              >
-                <div className="relative p-6 rounded-lg flex flex-col w-full max-w-md max-h-full bg-white shadow-card space-y-4">
-                  <div className="flex w-full justify-between items-center">
-                    {/* <input
-              type="text"
-              placeholder="Search essentials, groceries, and more..."
-              class="w-9/12 py-2 px-4 rounded-md bg-[#F3F9FB]"
-            /> */}
-
-                    <span className="text-xl font-bold text-[#595959]">
-                      Filter by
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setOpenModal(false)}
-                      className="block w-fit md:w-auto font-medium rounded-lg text-sm px-5 py-3 text-center"
-                    >
-                      <FontAwesomeIcon
-                        icon={faClose}
-                        color="#3D8B7A"
-                        fontSize={"18px"}
-                      />
-                    </button>
-                  </div>
-                  <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-                    <span className="text-lg mb-4 font-bold text-[#595959]">
-                      Collections
-                    </span>
-                    <ul className="text-base flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-4">
-                      {collections?.map((c) => (
-                        <li key={c.id}>
-                          <label className="flex items-center gap-x-2">
-                            <input
-                              type="checkbox"
-                              defaultChecked={refinementList.collection_id?.includes(
-                                c.id
-                              )}
-                              onChange={(e) => handleCollectionChange(e, c.id)}
-                              className="accent-[#3D8B7A]"
-                            />
-                            {c.title}
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-                    <span className="text-lg mb-4 font-bold text-[#595959]">
-                      Categories
-                    </span>
-                    <ul className="text-base-regular flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 space-y-2 px-2">
-                      {product_categories?.map((c) => (
-                        <li key={c.id}>
-                          <label className="flex items-center justify-between gap-x-2">
-                            <input
-                              type="checkbox"
-                              defaultChecked={refinementList.category_id?.includes(
-                                c.id
-                              )}
-                              onChange={(e) => handleCategoryChange(e, c.id)}
-                              className="accent-[#3D8B7A] hidden"
-                            />
-                            <p
-                              className={`${clsx("text-base", {
-                                "text-[#3D8B7A]":
-                                  refinementList.category_id?.includes(c.id),
-                              })}`}
-                            >
-                              {c.name}
-                            </p>
-
-                            {c.products && (
-                              <span
-                                className={clsx(
-                                  "inline-flex bg-[#E2EEEB] text-[#3D8B7A] text-base me-2 px-2 py-0 rounded-full items-center",
-                                  {
-                                    "!bg-[#3D8B7A] text-white":
-                                      refinementList.category_id?.includes(
-                                        c.id
-                                      ),
-                                  }
-                                )}
-                              >
-                                {c.products.length}
-                              </span>
-                            )}
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {/* <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-          <span className="text-sm mb-4 font-bold text-[#595959]">
-            Product Types
-          </span>
-          <ul className="text-xs flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-            {product_types?.map((c) => (
-              <li key={c.id}>
-                <label className="flex items-center gap-x-2">
-                  <input
-                    type="checkbox"
-                    defaultChecked={refinementList.type_id?.includes(c.id)}
-                    onChange={(e) =>
-                      setRefinementList({
-                        ...refinementList,
-                        type_id: e.target.checked
-                          ? [...(refinementList.type_id || []), c.id]
-                          : refinementList.type_id?.filter((id) => id !== c.id),
-                      })
-                    }
-                    className="accent-[#3D8B7A]"
-                  />
-                  {c.value}
+        {/* Discounts Section */}
+        <div className="flex flex-col gap-y-3 border-t border-neutral-100 pt-5">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Discount</span>
+          <ul className="text-xs flex flex-col gap-y-2.5 px-1">
+            {[10, 20, 30, 40, 50].reverse()?.map((c) => (
+              <li key={c}>
+                <label className="flex justify-between items-center gap-x-2 cursor-pointer group text-neutral-500 hover:text-neutral-900">
+                  <span className="text-xs">{c}% or more</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E2EEEB] text-[#3D8B7A]">
+                    {c}
+                  </span>
                 </label>
               </li>
             ))}
           </ul>
-        </div> */}
-                  <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-                    <span className="text-lg mb-4 font-bold text-[#595959]">
-                      Discount Percentage
-                    </span>
-                    <ul className="text-base flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 space-y-2 px-4">
-                      {[10, 20, 30, 40, 50].reverse()?.map((c) => (
-                        <li key={c}>
-                          <label className="flex justify-between items-center gap-x-2">
-                            {/* <input
+        </div>
+
+        {/* Ratings Section */}
+        <div className="flex flex-col gap-y-3 border-t border-neutral-100 pt-5">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Rating</span>
+          <ul className="text-xs flex flex-col gap-y-2.5 px-1">
+            {[1, 2, 3, 4, 5].reverse()?.map((c) => (
+              <li key={c}>
+                <label className="flex justify-start items-center gap-x-2 cursor-pointer">
+                  <input
                     type="checkbox"
-                    defaultChecked={refinementList.category_id?.includes(c.id)}
-                    onChange={(e) => handleCategoryChange(e, c.id)}
-                    className="accent-[#3D8B7A] hidden"
-                  /> */}
-                            <p
-                              className={`${clsx("text-base", {
-                                // "text-[#3D8B7A]": refinementList.category_id?.includes(
-                                //   c.id
-                                // ),
-                              })}`}
-                            >
-                              {c}% or more
-                            </p>
+                    className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A]"
+                  />
+                  <StarRatingComponent
+                    name={`rate-desktop-${c}`}
+                    editing={false}
+                    starCount={c}
+                    value={3}
+                    renderStarIcon={() => (
+                      <i style={{ fontStyle: "normal", fontSize: "14px" }}>★</i>
+                    )}
+                    starColor={"#FFB447"}
+                  />
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-                            {c && (
-                              <span
-                                className={clsx(
-                                  "inline-flex bg-[#E2EEEB] text-[#3D8B7A] text-base me-2 px-2 py-0 rounded-full items-center"
-                                  // {
-                                  //   "!bg-[#3D8B7A] text-white":
-                                  //     refinementList.category_id?.includes(c.id),
-                                  // }
-                                )}
-                              >
-                                {c}
-                              </span>
-                            )}
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-4">
-                    <span className="text-lg mb-4 font-bold text-[#595959]">
-                      Rating
-                    </span>
-                    <ul className="text-base flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 space-y-4 px-2">
-                      {[1, 2, 3, 4, 5].reverse()?.map((c) => (
-                        <li key={c}>
-                          <label className="flex text-base justify-start items-center gap-x-2">
-                            <input
-                              type="checkbox"
-                              // defaultChecked={refinementList.category_id?.includes(c.id)}
-                              // onChange={(e) => handleCategoryChange(e, c.id)}
-                              className="accent-[#3D8B7A]"
-                            />
-
-                            <StarRatingComponent
-                              name="rate2"
-                              editing={false}
-                              starCount={c}
-                              value={3}
-                              renderStarIcon={() => (
-                                <i
-                                  style={{
-                                    fontStyle: "normal",
-                                    fontSize: "24px",
-                                  }}
-                                >
-                                  ★
-                                </i>
-                              )}
-                              starColor={"#FFB447"}
-                              // emptyStarColor={"transparent"}
-                            />
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex-col gap-x-4 small:flex-col small:gap-y-4 space-y-2">
-                    <span className="text-lg mb-4 font-bold text-[#595959]">
-                      Price
-                    </span>
-                    <div className="text-base flex-col items-center gap-x-4 small:grid small:grid-cols-1 small:gap-y-2 px-2">
-                      <MultiRangeSlider min={0} max={1000} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+        {/* Price Section */}
+        <div className="flex flex-col gap-y-3 border-t border-neutral-100 pt-5">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Price</span>
+          <div className="px-1 py-1">
+            <MultiRangeSlider min={0} max={1000} />
           </div>
         </div>
       </div>
+
+      {/* =========================================================================
+          MOBILE FILTER PANEL (HORIZONTAL HEADER BAR)
+          ========================================================================= */}
+      <div className="w-full bg-white border border-neutral-100 rounded-2xl p-4 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex items-center justify-between gap-4 lg:hidden">
+        <div className="flex-1">
+          <form className="w-full">
+            <div className="relative bg-[#F3F9FB] rounded-xl border border-neutral-100 focus-within:ring-2 focus-within:ring-[#3D8B7A]/20 transition-all">
+              <div className="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
+                <svg
+                  className="w-4 h-4 text-[#3D8B7A]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
+                  />
+                </svg>
+              </div>
+              <input
+                type="search"
+                className="block w-full p-3 ps-11 text-xs text-gray-900 border-0 rounded-xl bg-transparent focus:outline-none placeholder-gray-400"
+                placeholder="Search storefront..."
+                value={refinementList.q || ""}
+                onChange={(e) => {
+                  setRefinementList({
+                    ...refinementList,
+                    q: e.target.value,
+                  })
+                }}
+              />
+            </div>
+          </form>
+        </div>
+        <button
+          onClick={() => setOpenModal(true)}
+          className="p-3 bg-[#3D8B7A] text-white rounded-xl hover:bg-[#2A6B5D] transition-colors flex items-center justify-center shadow-lg shadow-[#3D8B7A]/15 border border-[#3D8B7A]/20"
+          type="button"
+        >
+          <FontAwesomeIcon icon={faFilter} className="text-sm" />
+        </button>
+      </div>
+
+      {/* =========================================================================
+          MOBILE SLIDE-UP DRAWER SHEET (PORTAL DIALOG)
+          ========================================================================= */}
+      <Transition.Root show={openModal} as={Fragment}>
+        <Dialog as="div" className="relative z-[99999]" onClose={() => setOpenModal(false)}>
+          <Transition.Child
+            as={Fragment}
+            enter="transition-opacity ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="transition-opacity ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-neutral-900/60 backdrop-blur-sm" />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-hidden z-[100000]">
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="pointer-events-none fixed inset-x-0 bottom-0 flex max-h-full">
+                <Transition.Child
+                  as={Fragment}
+                  enter="transition ease-out duration-300 transform"
+                  enterFrom="translate-y-full"
+                  enterTo="translate-y-0"
+                  leave="transition ease-in duration-200 transform"
+                  leaveFrom="translate-y-0"
+                  leaveTo="translate-y-full"
+                >
+                  <Dialog.Panel className="pointer-events-auto w-full max-h-[85vh] bg-white rounded-t-3xl shadow-2xl flex flex-col overflow-hidden">
+                    {/* Drawer Header */}
+                    <div className="px-6 py-5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
+                      <div className="flex flex-col">
+                        <Dialog.Title className="text-sm font-black text-neutral-800 uppercase tracking-wider">Filters</Dialog.Title>
+                        <span className="text-[10px] text-neutral-400 mt-0.5">Refine your product search</span>
+                      </div>
+                      <button
+                        onClick={() => setOpenModal(false)}
+                        className="p-2.5 rounded-full bg-white border border-neutral-100 hover:bg-neutral-50 transition-colors flex items-center justify-center text-neutral-500 hover:text-neutral-800 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+                      >
+                        <FontAwesomeIcon icon={faClose} className="text-sm" />
+                      </button>
+                    </div>
+
+                    {/* Drawer Body - Scrollable */}
+                    <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin">
+                      {/* Collections Grid */}
+                      <div className="space-y-3">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Collections</span>
+                        <ul className="grid grid-cols-2 gap-2.5">
+                          {collections?.map((c) => {
+                            const isChecked = refinementList.collection_id?.includes(c.id)
+                            return (
+                              <li key={c.id}>
+                                <label className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                                  isChecked 
+                                    ? "border-[#3D8B7A] bg-[#3D8B7A]/5 text-[#3D8B7A]" 
+                                    : "border-neutral-100 bg-white text-neutral-500 hover:bg-neutral-50"
+                                }`}>
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked || false}
+                                    onChange={(e) => handleCollectionChange(e, c.id)}
+                                    className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A] focus:ring-[#3D8B7A]"
+                                  />
+                                  <span className="truncate">{c.title}</span>
+                                </label>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+
+                      {/* Categories Grid */}
+                      <div className="space-y-3 border-t border-neutral-100 pt-5">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Categories</span>
+                        <ul className="grid grid-cols-2 gap-2.5">
+                          {product_categories?.map((c) => {
+                            const isChecked = refinementList.category_id?.includes(c.id)
+                            return (
+                              <li key={c.id}>
+                                <label className={`flex items-center justify-between p-3 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                                  isChecked 
+                                    ? "border-[#3D8B7A] bg-[#3D8B7A]/5 text-[#3D8B7A]" 
+                                    : "border-neutral-100 bg-white text-neutral-500 hover:bg-neutral-50"
+                                }`}>
+                                  <div className="flex items-center gap-2.5 truncate">
+                                    <input
+                                      type="checkbox"
+                                      checked={isChecked || false}
+                                      onChange={(e) => handleCategoryChange(e, c.id)}
+                                      className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A] focus:ring-[#3D8B7A]"
+                                    />
+                                    <span className="truncate">{c.name}</span>
+                                  </div>
+                                  {c.products && (
+                                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
+                                      isChecked 
+                                        ? "bg-[#3D8B7A] text-white" 
+                                        : "bg-[#E2EEEB] text-[#3D8B7A]"
+                                    }`}>
+                                      {c.products.length}
+                                    </span>
+                                  )}
+                                </label>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+
+                      {/* Discount Percentage */}
+                      <div className="space-y-3 border-t border-neutral-100 pt-5">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Discount</span>
+                        <ul className="flex flex-wrap gap-2">
+                          {[10, 20, 30, 40, 50].reverse()?.map((c) => (
+                            <li key={c}>
+                              <label className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-neutral-100 bg-neutral-50/50 text-xs text-neutral-500 hover:bg-neutral-50 font-bold cursor-pointer transition-all">
+                                <span>{c}% or more</span>
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Rating */}
+                      <div className="space-y-3 border-t border-neutral-100 pt-5">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Rating</span>
+                        <ul className="grid grid-cols-2 gap-3">
+                          {[1, 2, 3, 4, 5].reverse()?.map((c) => (
+                            <li key={c}>
+                              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-neutral-100 bg-white text-neutral-500 hover:bg-neutral-50 text-xs font-semibold cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  className="accent-[#3D8B7A] rounded border-neutral-300 text-[#3D8B7A] focus:ring-[#3D8B7A]"
+                                />
+                                <StarRatingComponent
+                                  name={`rate-mobile-${c}`}
+                                  editing={false}
+                                  starCount={c}
+                                  value={3}
+                                  renderStarIcon={() => (
+                                    <i style={{ fontStyle: "normal", fontSize: "14px" }}>★</i>
+                                  )}
+                                  starColor={"#FFB447"}
+                                />
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Price Range Slider */}
+                      <div className="space-y-3 border-t border-neutral-100 pt-5 pb-6">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Price Range</span>
+                        <div className="px-2 py-1">
+                          <MultiRangeSlider min={0} max={1000} />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Drawer Footer Actions */}
+                    <div className="px-6 py-5 border-t border-neutral-100 bg-neutral-50/50 flex gap-4">
+                      <button
+                        onClick={() => {
+                          setRefinementList({})
+                          setOpenModal(false)
+                        }}
+                        className="flex-1 py-3.5 text-xs font-bold text-neutral-500 bg-white border border-neutral-200 rounded-xl hover:bg-neutral-50 transition-colors shadow-sm"
+                      >
+                        Clear All
+                      </button>
+                      <button
+                        onClick={() => setOpenModal(false)}
+                        className="flex-1 py-3.5 text-xs font-bold text-white bg-[#3D8B7A] rounded-xl hover:bg-[#2A6B5D] transition-colors shadow-lg shadow-[#3D8B7A]/15"
+                      >
+                        Apply Filters
+                      </button>
+                    </div>
+                  </Dialog.Panel>
+                </Transition.Child>
+              </div>
+            </div>
+          </div>
+        </Dialog>
+      </Transition.Root>
     </div>
   )
 }

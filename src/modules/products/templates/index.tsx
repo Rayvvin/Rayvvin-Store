@@ -14,6 +14,7 @@ import MobileActions from "@modules/products/components/mobile-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import Hero from "@modules/home/components/hero"
+import { motion } from "framer-motion"
 // const ImageGallery = dynamic( () => import( "@modules/products/components/image-gallary-rayvvin" ), { ssr: false } );
 
 type ProductTemplateProps = {
@@ -34,39 +35,42 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({ product }) => {
 
   return (
     <ProductProvider product={product}>
-      <div className="content-container flex flex-col medium:flex-row gap-y-6 small:items-start py-6 px-1 relative">
-        <div
-          style={{ width: "-webkit-fill-available" }}
-          // className="content-container flex flex-col small:flex-row small:items-start sm:mb-4 md:mb-0 py-6 relative shadow bg-white p-4 rounded-lg mx-4"
-          className="flex flex-col content-container items-center"
-        >
-          <div className="content-container flex flex-col small:flex-row small:items-start sm:mb-4 md:mb-0 py-6 relative bg-white p-4 rounded-t-lg rounded-b-none">
-            <div className=" md:min-w-[100%] lg:min-w-[500px] xl:min-w-[500px] 2xl:min-w-[510px]">
-              <ImageGallery images={product?.images || []} />
-            </div>
-            <div
-              className="small:sticky top-40 md:top-60 w-full py-8 small:py-0 flex flex-col medium:flex-row gap-y-12"
-              ref={info}
-            >
-              {isOnboarding && <ProductOnboardingCta />}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="content-container px-6 py-8"
+      >
+        {/* Main Product Layout: 2-Column Split Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+          {/* Left Column: Image Gallery (lg:col-span-7) */}
+          <div className="lg:col-span-7 w-full">
+            <ImageGallery images={product?.images || []} />
+          </div>
+
+          {/* Right Column: Sticky Product Info (lg:col-span-5) */}
+          <div className="lg:col-span-5 w-full lg:sticky lg:top-28 flex flex-col gap-y-8 animate-fadeIn" ref={info}>
+            {isOnboarding && <ProductOnboardingCta />}
+            
+            <div className="bg-white border border-neutral-100 rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
               <ProductInfo product={product} />
             </div>
-            
+
+            {/* Seller and Delivery Information in unified accordion */}
+            <ProductTabs product={product} />
           </div>
+        </div>
+
+        {/* Specifications and Reviews tabs full-width below */}
+        <div className="border-t border-neutral-100 pt-12">
           <ProductTabsMain product={product} />
         </div>
 
-        <div className="small:sticky top-40 md:top-60 flex flex-col md:flex-row xl:flex-col gap-y-4 !mt-[initial] xl:mt-3">
-          <ProductTabs product={product} />
-          <ProductTabs product={product} type="seller" />
+        {/* Related Products Section */}
+        <div className="my-16 py-4">
+          <RelatedProducts product={product} />
         </div>
-      </div>
-      {/* <div className="content-container my-4 large:px-3 medium:px-6 small:px-4 xs:px-4 small:my-8 lg:pr-3 2xl:pr-0">
-        
-      </div> */}
-      <div className="content-container my-16 px-6 small:px-8 small:my-32 py-4">
-        <RelatedProducts product={product} />
-      </div>
+      </motion.div>
       <MobileActions product={product} show={!inView} />
     </ProductProvider>
   )

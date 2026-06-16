@@ -12,62 +12,62 @@ const AccountNav = () => {
   const { handleLogout } = useAccount()
 
   return (
-    <div className="px-3">
+    <div className="px-4">
+      {/* Mobile nav indicator */}
       <div className="small:hidden">
         {route !== "/account" && (
           <Link
             href="/account"
-            className="flex items-center gap-x-2 text-small-regular py-2"
+            className="flex items-center gap-x-2 text-sm font-semibold text-[#3D8B7A] py-2"
           >
-            <>
-              <ChevronDown className="transform rotate-90" />
-              <span>Account</span>
-            </>
+            <ChevronDown className="transform rotate-90" />
+            <span>Back to Dashboard</span>
           </Link>
         )}
       </div>
+
+      {/* Desktop Dashboard sidebar list */}
       <div className="hidden small:block">
-        <div>
-          {/* <div className="py-4 px-6">
-            <h3 className="text-base-semi">Account</h3>
-          </div> */}
-          <div className="text-base-regular">
-            <ul className="flex mb-0 justify-start items-start flex-col gap-y-4">
-              <li className="px-2 w-full">
+        <div className="space-y-6">
+          <div className="px-4">
+            <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-widest">
+              Settings
+            </h3>
+          </div>
+          
+          <div className="text-sm">
+            <ul className="flex flex-col gap-y-1.5 w-full">
+              <li className="w-full">
                 <AccountNavLink href="/account" route={route!}>
-                  <div>
-                    <User size={24} color="#000000" />
-                  </div>{" "}
-                  Account Overview
+                  <User size={18} color={route === "/account" ? "#3D8B7A" : "#737373"} />
+                  Overview
                 </AccountNavLink>
               </li>
-              <li className="px-2 w-full">
+              <li className="w-full">
                 <AccountNavLink href="/account/profile" route={route!}>
-                  <div>
-                    <User size={24} color="#000000" />
-                  </div>{" "}
+                  <User size={18} color={route === "/account/profile" ? "#3D8B7A" : "#737373"} />
                   My Profile
                 </AccountNavLink>
               </li>
-              <li className="px-2 w-full">
+              <li className="w-full">
                 <AccountNavLink href="/account/addresses" route={route!}>
-                  <div>
-                    <MapPin size={24} color="#000000" />
-                  </div>{" "}
+                  <MapPin size={18} color={route === "/account/addresses" ? "#3D8B7A" : "#737373"} />
                   Address Book
                 </AccountNavLink>
               </li>
-              <li className="px-2 w-full">
+              <li className="w-full">
                 <AccountNavLink href="/account/orders" route={route!}>
-                  <div>
-                    <Package size={24} color="#000000" />
-                  </div>{" "}
+                  <Package size={18} color={route === "/account/orders" ? "#3D8B7A" : "#737373"} />
                   My Orders
                 </AccountNavLink>
               </li>
-              <li className="text-grey-700 px-2 w-full">
-                <button type="button" onClick={handleLogout}>
-                  Log out
+              <li className="w-full pt-4 border-t border-neutral-50">
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full px-4 py-3 rounded-xl inline-flex items-center whitespace-nowrap gap-x-3 text-sm font-semibold text-neutral-400 hover:text-rose-500 hover:bg-rose-50/50 transition-colors text-left"
+                >
+                  <span className="text-sm font-semibold">Log out</span>
                 </button>
               </li>
             </ul>
@@ -90,13 +90,14 @@ const AccountNavLink = ({ href, route, children }: AccountNavLinkProps) => {
     <Link
       href={href}
       className={clsx(
-        "text-gray-700 px-2 py-4 rounded-md w-full inline-flex items-center whitespace-nowrap gap-x-2 text-sm",
+        "px-4 py-3 rounded-xl w-full inline-flex items-center whitespace-nowrap gap-x-3 text-sm font-semibold transition-all duration-250",
         {
-          "text-gray-900 bg-[#EFEFEF] font-semibold": active,
+          "text-[#3D8B7A] bg-[#3D8B7A]/8": active,
+          "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50": !active,
         }
       )}
     >
-      <>{children}</>
+      {children}
     </Link>
   )
 }

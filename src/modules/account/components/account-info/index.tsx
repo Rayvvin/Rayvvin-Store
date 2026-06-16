@@ -39,86 +39,96 @@ const AccountInfo = ({
   }, [isSuccess, close])
 
   return (
-    <div className="text-small-regular">
-      <div className="flex items-end justify-between">
+    <div className="text-sm py-4 border-b border-neutral-100 last:border-0">
+      <div className="flex items-center justify-between gap-x-4">
         <div className="flex flex-col">
-          <span className="uppercase text-gray-700">{label}</span>
-          <div className="flex items-center flex-1 basis-0 justify-end gap-x-4">
+          <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1">
+            {label}
+          </span>
+          <div className="text-sm font-semibold text-neutral-800">
             {typeof currentInfo === "string" ? (
-              <span className="font-semibold">{currentInfo}</span>
+              <span>{currentInfo}</span>
             ) : (
               currentInfo
             )}
           </div>
         </div>
+        
         <div>
-          <Button
-            variant="secondary"
-            className="w-[100px] min-h-[25px] py-1 rounded-md"
-            onClick={handleToggle}
+          <button
             type={state ? "reset" : "button"}
+            onClick={handleToggle}
+            className={clsx(
+              "py-1.5 px-4 rounded-xl text-xs font-bold transition-colors w-[90px] text-center border",
+              {
+                "bg-neutral-50 text-neutral-500 border-neutral-200 hover:bg-neutral-100": state,
+                "bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50": !state,
+              }
+            )}
           >
             {state ? "Cancel" : "Edit"}
-          </Button>
+          </button>
         </div>
       </div>
 
-      {/* Success state */}
+      {/* Success Notification */}
       <Disclosure>
         <Disclosure.Panel
           static
           className={clsx(
-            "transition-[max-height,opacity] duration-300 ease-in-out overflow-hidden",
+            "transition-all duration-300 ease-in-out overflow-hidden",
             {
-              "max-h-[1000px] opacity-100": isSuccess,
+              "max-h-[100px] opacity-100 mt-4": isSuccess,
               "max-h-0 opacity-0": !isSuccess,
             }
           )}
         >
-          <div className="bg-green-100 text-green-500 p-4 my-4">
-            <span>{label} updated succesfully</span>
+          <div className="bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-semibold px-4 py-3 rounded-xl">
+            {label} updated successfully
           </div>
         </Disclosure.Panel>
       </Disclosure>
 
-      {/* Error state  */}
+      {/* Error Notification */}
       <Disclosure>
         <Disclosure.Panel
           static
           className={clsx(
-            "transition-[max-height,opacity] duration-300 ease-in-out overflow-hidden",
+            "transition-all duration-300 ease-in-out overflow-hidden",
             {
-              "max-h-[1000px] opacity-100": isError,
+              "max-h-[100px] opacity-100 mt-4": isError,
               "max-h-0 opacity-0": !isError,
             }
           )}
         >
-          <div className="bg-rose-100 text-rose-500 p-4 mt-4">
-            <span>{errorMessage}</span>
+          <div className="bg-rose-50 text-rose-800 border border-rose-100 text-xs font-semibold px-4 py-3 rounded-xl">
+            {errorMessage}
           </div>
         </Disclosure.Panel>
       </Disclosure>
 
+      {/* Edit Panel Drawer */}
       <Disclosure>
         <Disclosure.Panel
           static
           className={clsx(
-            "transition-[max-height,opacity] duration-300 ease-in-out overflow-hidden",
+            "transition-all duration-300 ease-in-out overflow-hidden",
             {
-              "max-h-[1000px] opacity-100": state,
+              "max-h-[1000px] opacity-100 mt-4": state,
               "max-h-0 opacity-0": !state,
             }
           )}
         >
-          <div className="flex flex-col gap-y-2 py-4">
+          <div className="bg-neutral-50/50 border border-neutral-100 rounded-2xl p-5 space-y-4">
             <div>{children}</div>
-            <div className="flex items-center justify-end mt-2">
+            <div className="flex justify-end pt-2">
               <Button
                 isLoading={isLoading}
-                className="w-full small:max-w-[140px] rounded-md"
+                className="w-full sm:max-w-[140px] rounded-xl font-bold text-xs"
                 type="submit"
+                style={{ backgroundColor: "#3D8B7A" }}
               >
-                Save changes
+                Save Changes
               </Button>
             </div>
           </div>

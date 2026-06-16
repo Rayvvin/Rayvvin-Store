@@ -50,6 +50,7 @@ const ImageOrPlaceholder = ({
         objectPosition: "center",
         borderRadius: "9px"
       }}
+      unoptimized
     />
   ) : (
     <div className="w-full h-full absolute inset-0 bg-gray-100 flex items-center justify-center">

@@ -11,6 +11,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { useMobileMenu } from "@lib/context/mobile-menu-context"
 import Hamburger from "@modules/common/components/hamburger"
 import CartDropdown from "@modules/layout/components/cart-dropdown"
+import { useCart } from "medusa-react"
+import { useCartDropdown } from "@lib/context/cart-dropdown-context"
+import CartDrawer from "@modules/cart/components/cart-drawer"
 import DropdownMenu from "@modules/layout/components/dropdown-menu"
 import MobileMenu from "@modules/mobile-menu/templates"
 import DesktopSearchModal from "@modules/search/templates/desktop-search-modal"
@@ -22,12 +25,15 @@ import { Fragment, useEffect, useState } from "react"
 import Breadcrumb from "../breadcrumb"
 import { useProductCategories } from "medusa-react"
 import FullSearchDropdown from "@modules/layout/components/fullsearch-dropdown"
+import { motion } from "framer-motion"
 
 const Nav = () => {
   const pathname = usePathname()
   const [isHome, setIsHome] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
   const { product_categories, isLoading } = useProductCategories()
+  const { totalItems } = useCart()
+  const { open: openCart } = useCartDropdown()
 
   //useEffect that detects if window is scrolled > 5px on the Y axis
   useEffect(() => {
@@ -146,9 +152,12 @@ const Nav = () => {
           </a>
         </div>
       </div>
-      <div
+      <motion.div
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className={clsx(
-          "sticky top-0 inset-x-0 z-50 flex flex-wrap justify-between items-center py-4 px-6 border-b-1 border-[#EDEDED] group bg-white",
+          "sticky top-0 inset-x-0 z-50 flex flex-wrap justify-between items-center py-4 px-6 border-b border-white/20 group glass shadow-sm",
           {
             "!justify-center": pathname && pathname == "/account/login",
           }
@@ -201,14 +210,22 @@ const Nav = () => {
                   </a>
                 </Link>
                 <p className="hidden sm:flex text-gray-500">|</p>
-                <div className="flex flex-row space-x-2 items-center">
-                  <CartDropdown  />
+                 <div className="flex flex-row space-x-2 items-center">
+                  <button onClick={openCart} className="flex flex-row space-x-2 items-center hover:opacity-80 transition-opacity">
+                    <FontAwesomeIcon icon={faShoppingCart} color="#3D8B7A" />
+                    <span className="hover:underline text-sm hidden sm:flex break-keep text-neutral-700 font-medium">
+                      Cart ({totalItems})
+                    </span>
+                    <span className="hover:underline text-sm flex sm:hidden break-keep text-neutral-700 font-medium">
+                      ({totalItems})
+                    </span>
+                  </button>
                 </div>
                 <MobileMenu />
               </div>
             </Fragment>
           )}
-      </div>
+      </motion.div>
       <div
         className={clsx("py-4 px-8 border-b-1 border-[#EDEDED] bg-white", {
           hidden:
@@ -230,6 +247,7 @@ const Nav = () => {
             </span>
           ))}
       </div>
+      <CartDrawer />
     </div>
   )
 }

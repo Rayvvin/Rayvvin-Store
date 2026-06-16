@@ -31,7 +31,7 @@ const CustomHero = ({ images, sx, pag }) => {
               <img
                 src={img_url}
                 alt="Market Scene 1"
-                className="w-full h-full object-cover rounded-lg"
+                className="w-full h-full object-cover rounded-2xl"
               />
             </SplideSlide>
           ))}

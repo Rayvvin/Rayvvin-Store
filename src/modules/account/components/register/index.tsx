@@ -1,6 +1,5 @@
 import { medusaClient } from "@lib/config"
 import { LOGIN_VIEW, useAccount } from "@lib/context/account-context"
-import Button from "@modules/common/components/button"
 import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
 import Spinner from "@modules/common/icons/spinner"
@@ -9,6 +8,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { FieldValues, useForm } from "react-hook-form"
 import { toast } from "react-toastify"
+import { motion } from "framer-motion"
 
 const supabase_anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
@@ -29,14 +29,14 @@ const Register = () => {
   const router = useRouter()
 
   const handleError = (e: Error) => {
-    setAuthError("An error occured. Please try again.")
+    setAuthError("An error occurred. Please try again.")
     throw new Error(e.message)
   }
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, touchedFields },
   } = useForm<RegisterCredentials>()
 
   async function sendCustomerSignupEmail(data: {
@@ -77,7 +77,7 @@ const Register = () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${supabase_anon}`, // Ensure this is securely stored
+            Authorization: `Bearer ${supabase_anon}`,
           },
           body: JSON.stringify({ email, userType }),
         }
@@ -98,6 +98,10 @@ const Register = () => {
 
   const onSubmit = handleSubmit(async (credentials) => {
     setAuthError(undefined)
+    if (!agree) {
+      setAuthError("You must agree to the terms and conditions")
+      return
+    }
     if (credentials.password !== credentials.conf_password) {
       setAuthError("Passwords do not match")
       return
@@ -124,7 +128,6 @@ const Register = () => {
             phone: credentials.phone ?? "",
           })
           refetchCustomer()
-
           router.push("/account")
         })
         .catch(handleError),
@@ -137,117 +140,126 @@ const Register = () => {
   })
 
   return (
-    <div className="max-w-md flex flex-col items-center mt-4 md:mt-12 shadow-md p-8 rounded-md bg-white">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="max-w-md w-full flex flex-col items-center border border-neutral-100 bg-white/90 backdrop-blur-xl p-8 md:p-10 rounded-3xl shadow-[0_24px_70px_rgba(0,0,0,0.05)]"
+    >
       {isSubmitting && (
-        <div className="z-10 fixed inset-0 bg-white bg-opacity-50 flex items-center justify-center">
-          <Spinner size={24} />
+        <div className="z-50 fixed inset-0 bg-white/60 backdrop-blur-sm flex items-center justify-center">
+          <Spinner size={32} />
         </div>
       )}
-      <h1 className="text-xl-semi md:text-xl-semi text-center mb-2">
-        Create an Account
-      </h1>
-      <p className="text-center text-base-regular text-[#747474] mb-4">
-        Create your Rayvvin Customer profile, and get access to an enhanced
-        shopping experience.
-      </p>
-      <form className="w-full flex flex-col" onSubmit={onSubmit}>
-        <div className="flex flex-col w-full gap-y-2">
+
+      <div className="w-full text-center mb-6">
+        <h1 className="text-3xl font-extrabold text-neutral-900 tracking-tight">Create Profile</h1>
+        <p className="text-sm text-neutral-500 mt-2">
+          Join Rayvvin for a seamless shopping experience
+        </p>
+      </div>
+
+      <form className="w-full flex flex-col gap-y-4" onSubmit={onSubmit}>
+        <div className="grid grid-cols-2 gap-3">
           <Input
-            label="First name"
-            {...register("first_name", { required: "First name is required" })}
+            label="First Name"
+            {...register("first_name", { required: "Required" })}
             autoComplete="given-name"
             errors={errors}
+            touched={touchedFields}
           />
           <Input
-            label="Last name"
-            {...register("last_name", { required: "Last name is required" })}
+            label="Last Name"
+            {...register("last_name", { required: "Required" })}
             autoComplete="family-name"
             errors={errors}
-          />
-          <Input
-            label="Email"
-            {...register("email", { required: "Email is required" })}
-            autoComplete="email"
-            errors={errors}
-          />
-          <Input
-            label="Phone"
-            {...register("phone")}
-            autoComplete="tel"
-            errors={errors}
-          />
-          <Input
-            label="Password"
-            {...register("password", {
-              required: "Password is required",
-            })}
-            type="password"
-            autoComplete="new-password"
-            errors={errors}
-          />
-          <Input
-            label="Confirm Password"
-            {...register("conf_password", {
-              required: "Password is required",
-            })}
-            type="password"
-            autoComplete="conf_password"
-            errors={errors}
+            touched={touchedFields}
           />
         </div>
+        <Input
+          label="Email Address"
+          {...register("email", { required: "Email is required" })}
+          autoComplete="email"
+          errors={errors}
+          touched={touchedFields}
+        />
+        <Input
+          label="Phone Number"
+          {...register("phone")}
+          autoComplete="tel"
+          errors={errors}
+          touched={touchedFields}
+        />
+        <Input
+          label="Password"
+          {...register("password", { required: "Password is required" })}
+          type="password"
+          autoComplete="new-password"
+          errors={errors}
+          touched={touchedFields}
+        />
+        <Input
+          label="Confirm Password"
+          {...register("conf_password", { required: "Confirmation required" })}
+          type="password"
+          autoComplete="conf_password"
+          errors={errors}
+          touched={touchedFields}
+        />
+
         {authError && (
-          <div>
-            <span className="text-rose-500 w-full text-small-regular">
-              {authError}
-            </span>
+          <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl text-center">
+            <span className="text-rose-500 text-xs font-semibold">{authError}</span>
           </div>
         )}
 
-        <span className="text-center text-gray-700 text-small-regular mt-6">
-          By creating an account, you agree to Rayvvin&apos;s{" "}
-          <Link href="/privacy" className="underline">
+        <div className="text-xs text-neutral-500 leading-normal my-2">
+          By registering, you confirm you agree to Rayvvin&apos;s{" "}
+          <Link href="/privacy" className="text-[#3D8B7A] underline hover:text-[#327365]">
             Privacy Policy
           </Link>{" "}
           and{" "}
-          <Link href="/terms-and-conditions" className="underline">
+          <Link href="/terms-and-conditions" className="text-[#3D8B7A] underline hover:text-[#327365]">
             Terms of Use
           </Link>
           .
-        </span>
-        <span className="mt-6">
+        </div>
+
+        <div className="flex items-start gap-2">
           <Checkbox
             checked={agree}
-            onChange={() => {
-              setAgree(!agree)
-            }}
-            label="Yes, I agree to the terms and conditions"
+            onChange={() => setAgree(!agree)}
+            label="I accept the Terms and Conditions"
           />
-        </span>
-        <Button className="mt-6 rounded-md !bg-[#3D8B7A] !border-[#3D8B7A]">
-          Join
-        </Button>
-      </form>
-      <span className="text-center text-gray-700 text-small-regular mt-6">
-        Already a member?{" "}
-        <button
-          onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="underline"
+        </div>
+
+        <button 
+          type="submit" 
+          className="w-full mt-4 py-4 rounded-xl font-bold bg-[#3D8B7A] hover:bg-[#327365] text-white shadow-lg shadow-[#3D8B7A]/20 transition-all duration-300"
         >
-          Sign in
+          Create Account
         </button>
-        .
-      </span>
-      <span className="text-center text-gray-700 text-small-regular mt-6">
-        Are you a seller?{" "}
-        <Link
-          href="https://vendor.rayvvin.com/login"
-          className="text-sm-semi underline"
-        >
-          Sign In Here
-        </Link>
-        .
-      </span>
-    </div>
+      </form>
+
+      <div className="text-center text-sm text-neutral-600 mt-6 space-y-3">
+        <p>
+          Already a member?{" "}
+          <button
+            onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
+            className="text-[#3D8B7A] font-bold hover:underline"
+          >
+            Sign in here
+          </button>
+        </p>
+        
+        <p className="text-xs pt-4 border-t border-neutral-100">
+          Seller onboard?{" "}
+          <Link href="https://vendor.rayvvin.com/login" className="text-[#3D8B7A] font-bold hover:underline inline-flex items-center gap-1">
+            Seller Portal →
+          </Link>
+        </p>
+      </div>
+    </motion.div>
   )
 }
 

@@ -1,108 +1,56 @@
 "use client"
 
-import UnderlineLink from "@modules/common/components/underline-link"
-import { useInfiniteQuery } from "@tanstack/react-query"
-import { useCart } from "medusa-react"
+import { motion } from "framer-motion"
 import Image from "next/image"
-import Link from "next/link"
-import { useEffect, useState } from "react"
-import { useInView } from "react-intersection-observer"
-import { Splide, SplideSlide } from "splide-nextjs/react-splide"
-import "splide-nextjs/splide/dist/css/themes/splide-default.min.css"
-
-const CountdownTimer = ({ timeString, style }) => {
-  const [timeLeft, setTimeLeft] = useState(0)
-
-  useEffect(() => {
-    const [hours, minutes, seconds] = timeString.split(":").map(Number)
-    const totalSeconds = hours * 3600 + minutes * 60 + seconds
-    setTimeLeft(totalSeconds)
-  }, [timeString])
-
-  useEffect(() => {
-    if (timeLeft <= 0) return
-
-    const intervalId = setInterval(() => {
-      setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0))
-    }, 1000)
-
-    return () => clearInterval(intervalId)
-  }, [timeLeft])
-
-  const formatTime = (time) => {
-    const hours = String(Math.floor(time / 3600)).padStart(2, "0")
-    const minutes = String(Math.floor((time % 3600) / 60)).padStart(2, "0")
-    const seconds = String(time % 60).padStart(2, "0")
-    return `${hours}:${minutes}`
-  }
-
-  return (
-    <div className="flex space-x-6 mt-0">
-      {formatTime(timeLeft)
-        .split(":")
-        .map((unit, index) => (
-          <div key={index} className="flex flex-col items-start sm:items-center">
-            <div
-              className={`text-3xl flex flex-row items-center font-bold capitalize text-white ${style}`}
-            >
-              {["230", "300,000"][index]}
-              <p className="text-lg">+</p>
-            </div>
-            <div
-              className={`text-lg text-[#FFB447] py-1 pb-1 px-1 rounded`}
-            >
-              {/* {unit} */}
-              {["Sellers", "Shoppers"][index]}
-            </div>
-          </div>
-        ))}
-    </div>
-  )
-}
 
 const CustomDealsStats = () => {
-  const { cart } = useCart()
-  const { ref, inView } = useInView()
+  const stats = [
+    { value: "230+", label: "Trusted Sellers", description: "Vetted local & international vendors", color: "text-[#3D8B7A]" },
+    { value: "300k+", label: "Happy Shoppers", description: "Active customers across the UK", color: "text-[#FFB447]" },
+    { value: "99.9%", label: "Satisfaction Rate", description: "From verified order reviews", color: "text-[#4CA6A4]" },
+    { value: "24/7", label: "Dedicated Support", description: "Always here when you need help", color: "text-rose-400" },
+  ]
 
   return (
-    <div className="relative flex flex-row justify-between bg-gradient-to-r from-[#3D8B7A] via-[#3D8B7A] to-transparent text-white overflow-hidden mx-0 md:mx-0 lg:mx-0 xl:mx-0 my-10 w-full h-[300px] sm:h-[421px] ">
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-start p-6 md:p-4 lg:p-8 space-y-4 px-4 md:px-8 lg:px-10 xl:px-20 space-x-1 lg:space-x-4 justify-center">
-        <div className="flex flex-col w-full space-y-6 items-start justify-center">
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold">
+    <div className="relative w-full overflow-hidden bg-neutral-900 py-16 md:py-24">
+      {/* Background glow effects */}
+      <div className="absolute -right-20 -top-20 w-96 h-96 bg-[#3D8B7A]/15 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -left-20 -bottom-20 w-96 h-96 bg-[#FFB447]/10 rounded-full blur-[100px] pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+        <div className="lg:w-1/3 text-left space-y-4">
+          <span className="inline-block text-xs font-bold text-[#FFB447] tracking-widest uppercase mb-1 px-3 py-1 bg-[#FFB447]/10 rounded-full">
             Our Marketplace
+          </span>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Rayvvin in Numbers
           </h2>
-          <p className="text-sx md:text-md lg:text-lg">
-            Real time stats of our Marketplace
+          <p className="text-neutral-400 text-sm md:text-base leading-relaxed">
+            We connect thousands of buyers with premium vendors to deliver the best quality groceries and fashion across regions.
           </p>
         </div>
-
-        <div className="flex flex-col sm:flex-row space-x-4 sm:space-x-6 gap-y-4 mt-8 ml-0! justify-start items-start">
-          <CountdownTimer timeString={"2:00:00"} style="text-black" />
+        
+        <div className="lg:w-2/3 w-full grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {stats.map((stat, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="bg-neutral-800/50 backdrop-blur-md border border-neutral-700/50 p-6 rounded-2xl flex flex-col justify-between hover:border-neutral-600 transition-all duration-300 group"
+            >
+              <div>
+                <span className={`text-4xl font-black ${stat.color} block mb-1 group-hover:scale-105 transition-transform origin-left duration-300`}>
+                  {stat.value}
+                </span>
+                <h3 className="text-lg font-bold text-white mb-2">{stat.label}</h3>
+                <p className="text-xs text-neutral-400 leading-normal">{stat.description}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
-      {/* Background Image */}
-      <div className="flex relative w-[30vw] -z-10">
-        <Image
-          src="/hero2.jpeg"
-          alt="Background Image"
-          fill
-          className="object-cover opacity-80"
-        />
-      </div>
-
-      {/* Overlay Icons */}
-      {/* <div className="absolute right-0 bottom-0 flex flex-col items-center space-y-2 p-4">
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon1.svg" alt="Icon 1" width={24} height={24} />
-        </div>
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon2.svg" alt="Icon 2" width={24} height={24} />
-        </div>
-        <div className="bg-white text-green-900 p-2 rounded-full">
-          <Image src="/path-to-icon3.svg" alt="Icon 3" width={24} height={24} />
-        </div>
-      </div> */}
     </div>
   )
 }

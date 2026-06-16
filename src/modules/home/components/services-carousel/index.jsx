@@ -1,248 +1,98 @@
 "use client"
 
-import { useFeaturedProductsQuery } from "@lib/hooks/use-layout-data"
-import UnderlineLink from "@modules/common/components/underline-link"
-import ProductPreview from "@modules/products/components/product-preview"
-import SkeletonProductPreview from "@modules/skeletons/components/skeleton-product-preview"
+import { motion } from "framer-motion"
+import { BiSolidTruck, BiSolidLockAlt, BiStore, BiSupport } from "react-icons/bi"
 
-import { getProductsList } from "@lib/data"
-import { useEffect, useState } from "react"
-import Thumbnail from "../../../products/components/thumbnail"
-import { Splide, SplideSlide } from "splide-nextjs/react-splide"
-import "splide-nextjs/splide/dist/css/themes/splide-default.min.css"
-import Image from "next/image"
-
-const ServicesCarousel = (props) => {
-  const { title, categories, products:prods, store, } = props
-  const { data } = useFeaturedProductsQuery({ limit: 3, category_id: categories, id: prods && prods.length && prods.map((p) => p.id), store: store })
-  const [products, setProducts] = useState([])
-
-  const filterType = (category) => {
-    setProducts(
-      data?.filter((item) => {
-        return item.category === category
-      })
-    )
-  }
-
-  // Define an array of colors
-  const colors = ["#048630", "#861B04", "#043086", "#04865F", "#866204"]
-
-  //filter Object
-  const filters = [
+const ServicesCarousel = ({ title }) => {
+  const services = [
     {
-      title: "Weekly Popular Products from Alaba Int’l",
-      slug: "",
-      // fields: [
-      //   { id: "All", name: "All" },
-      //   { id: "Shirts", name: "Shirts" },
-      //   { id: "SweatShirts", name: "SweatShirts" },
-      //   { id: "Trousers", name: "Trousers" },
-      //   { id: "Hoodies", name: "Hoodies" },
-      // ],
+      icon: BiSolidTruck,
+      title: "Express Delivery",
+      description: "Fast, temperature-controlled home delivery directly to your doorstep across the UK.",
+      bg: "bg-[#EAF5F2]",
+      border: "border-[#d6ebe5]",
+      iconColor: "text-[#3D8B7A]",
+      glow: "hover:shadow-[0_12px_30px_rgba(61,139,122,0.08)]",
+    },
+    {
+      icon: BiSolidLockAlt,
+      title: "Secure Payments",
+      description: "Fully encrypted transaction gateways (Paystack, PayPal, Stripe) with 100% security.",
+      bg: "bg-[#FAF5EE]",
+      border: "border-[#f2e7d7]",
+      iconColor: "text-[#E09A55]",
+      glow: "hover:shadow-[0_12px_30px_rgba(224,154,85,0.08)]",
+    },
+    {
+      icon: BiStore,
+      title: "Verified Stores",
+      description: "Vetted local and regional partner stores ensuring authentic groceries & premium fashion.",
+      bg: "bg-blue-50/50",
+      border: "border-blue-100",
+      iconColor: "text-blue-500",
+      glow: "hover:shadow-[0_12px_30px_rgba(59,130,246,0.08)]",
+    },
+    {
+      icon: BiSupport,
+      title: "24/7 Service Desk",
+      description: "Our dedicated support team is always available to help with track-and-trace & orders.",
+      bg: "bg-rose-50/50",
+      border: "border-rose-100",
+      iconColor: "text-rose-500",
+      glow: "hover:shadow-[0_12px_30px_rgba(244,63,94,0.08)]",
     },
   ]
-
-  //Discount Object
-  const discounts = [
-    {
-      title: "Frequently Asked Questions",
-    },
-    {
-      title: "Online Payment Process",
-    },
-    {
-      title: "Home Delivery Options",
-    },
-  ]
-
-  // Function to pick a random color from the array
-  const pickRandomColor = () => {
-    return colors[Math.floor(Math.random() * colors.length)]
-  }
-
-  useEffect(() => {
-    console.log(products)
-    setProducts(data)
-  }, [data])
 
   return (
-    <div className="py-6">
-      <div className="content-container py-2">
-        {/* <div className="flex flex-col items-center text-center mb-8">
-          <span className="text-base-regular text-gray-600 mb-4">
-            Latest products
-          </span>
-          <p className="text-2xl-regular text-gray-900 max-w-lg mb-2">
-            Our newest styles are here to help you look your best.
-          </p>
-        </div> */}
+    <div className="py-12">
+      {/* Section Header */}
+      <div className="mb-10 text-left">
+        <span className="inline-block text-[10px] font-bold text-[#3D8B7A] tracking-wider uppercase mb-2 px-3 py-1 bg-[#3D8B7A]/10 rounded-full">
+          Our Services
+        </span>
+        <h2 className="text-2xl md:text-3xl font-extrabold text-neutral-800 tracking-tight leading-tight">
+          {title || "Safe Shopping & Delivery Services"}
+        </h2>
+        <p className="text-xs text-neutral-500 mt-2 max-w-lg">
+          Rayvvin guarantees freshness, security, and dedicated service at every step of your shopping journey.
+        </p>
+      </div>
 
-        <div className="flex flex-col lg:flex-row justify-between">
-          {/* Fliter Type */}
-          {filters
-            ? filters.map((filter, i) => {
-                return (
-                  <div key={i}>
-                    <p className="font-bold text-gray-700 mb-3">
-                      {title ? title : filter.title}
-                    </p>
-                    <div className="inline-flex justfiy-around flex-nowrap mb-4 min-w-80 overflow-x-auto max-w-full">
-                      {filter && filter.fields && filter.fields.length > 0
-                        ? filter.fields.map((filterField, i) => {
-                            if (filterField.name === "All") {
-                              return (
-                                <button
-                                  key={i}
-                                  onClick={() => setProducts(data)}
-                                  className="m-1 mx-2 px-4 py-1 rounded-xl text-black font-medium bg-white text-sm hover:bg-[#52475D] hover:text-white"
-                                  style={{
-                                    border: "1px solid rgb(33, 43, 54)",
-                                  }}
-                                >
-                                  {filterField.name}
-                                </button>
-                              )
-                            } else {
-                              return (
-                                <button
-                                  key={i}
-                                  onClick={() => filterType(filterField.id)}
-                                  className="m-1 mx-2 px-4 py-1 rounded-xl text-black font-medium bg-white text-sm hover:bg-[#52475D] hover:text-white"
-                                  style={{
-                                    border: "1px solid rgb(33, 43, 54)",
-                                  }}
-                                >
-                                  {filterField.name}
-                                </button>
-                              )
-                            }
-                          })
-                        : null}
-                    </div>
-                  </div>
-                )
-              })
-            : null}
-        </div>
-
-        {/* <div 
-        className="inline-flex gap-x-4 flex-auto justfiy-around flex-nowrap mb-4 min-w-80 w-full"
-        > */}
-        <Splide
-          options={{
-            rewind: true,
-            arrows: false,
-            perPage: 3,
-            mediaQuery: 'min',
-            breakpoints: {
-              768: {
-                perPage: 1,
-              },
-              1220: {
-                perPage: 2,
-              },
-              1280: {
-                perPage: 3,
-              },
-              
-            },
-          }}
-          aria-label="Discount Section"
-          className="inline-flex gap-x-4 flex-auto justfiy-around flex-nowrap mb-4 min-w-80 w-full"
-        >
-          {discounts && discounts.length > 0 ? (
-            discounts.map((product, i) => {
-              return (
-                <SplideSlide key={i}>
-                  <div 
-                  className="min-w-[250px] sm:min-w-[300px] md:min-w-[350px] lg:min-w-[400px] xl:min-w-[450px] m-2"
-                  >
-                    <div
-                      class="max-w-sm rounded-lg shadow-card my-2"
-                      style={{ background: "#F3F3F3" }}
-                    >
-                      <div class="p-8">
-                        {/* <p class="mb-3 text-white font-normal ">Save</p> */}
-                        <span className="inline-flex">
-                          {/* <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                            $
-                          </p> */}
-                          <a href="#">
-                            <h1 class="mb-2 text-2xl font-semibold tracking-tight text-gray-800">
-                              {product.title ? (
-                                <>{discounts[i].title}</>
-                              ) : (
-                                <div className="w-20 h-6 animate-pulse bg-gray-100"></div>
-                              )}
-                            </h1>
-                          </a>
-                        </span>
-
-                        <p class="mb-3 text-gray-700 text-md font-normal ">
-                          Updates on safe shopping in our stores
-                        </p>
-                        {/* <a
-                          href="#"
-                          class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        >
-                          Read more
-                          <svg
-                            class="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 14 10"
-                          >
-                            <path
-                              stroke="currentColor"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M1 5h12m0 0L9 1m4 4L9 9"
-                            />
-                          </svg>
-                        </a> */}
-                      </div>
-
-                      <Image
-                        src={`/services${i + 1}.png`}
-                        alt="Thumbnail"
-                        className="w-full"
-                        draggable={false}
-                        width={400}
-                        height={300}
-                        // fill
-                        // sizes="100vw"
-                        style={{
-                          objectFit: "cover",
-                          objectPosition: "center",
-                          borderRadius: "9px",
-                        }}
-                      />
-                    </div>
-                  </div>
-                </SplideSlide>
-              )
-            })
-          ) : (
-            <div className="inline-flex gap-x-4 flex-auto justfiy-start flex-nowrap mb-4 min-w-80 overflow-x-auto max-w-full">
-              {Array.from(Array(8).keys()).map((i) => (
-                <div
-                  key={i}
-                  className="min-w-[150px] sm:min-w-[160px] md:min-w-[180px] lg:min-w-[200px] xl:min-w-[250px]"
-                >
-                  <SkeletonProductPreview />
+      {/* Services Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {services.map((service, index) => {
+          const IconComponent = service.icon
+          return (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className={`group flex flex-col justify-between p-6 rounded-2xl bg-white border border-neutral-100 transition-all duration-300 ${service.glow} hover:-translate-y-1`}
+            >
+              <div>
+                {/* Icon wrapper */}
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${service.bg} border ${service.border} transition-colors duration-300`}>
+                  <IconComponent className={`text-2xl ${service.iconColor} group-hover:scale-110 transition-transform duration-300`} />
                 </div>
-              ))}
-            </div>
-          )}
-        </Splide>
-        {/* </div> */}
-
-        <div className="w-full mt-4 relative flex justify-end items-center">
-          <UnderlineLink href="/store">See More</UnderlineLink>
-        </div>
+                
+                {/* Content */}
+                <h3 className="text-lg font-bold text-neutral-800 mb-2 group-hover:text-neutral-900 transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+              
+              {/* Decorative accent bottom link/indicator */}
+              <div className="mt-6 flex items-center text-xs font-semibold text-[#3D8B7A] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                Learn More →
+              </div>
+            </motion.div>
+          )
+        })}
       </div>
     </div>
   )

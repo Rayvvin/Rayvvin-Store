@@ -32,314 +32,194 @@ const Overview = ({ orders, customer }: OverviewProps) => {
           getProfileCompletion(customer),
           100 - getProfileCompletion(customer),
         ],
-        backgroundColor: ["#4CAF50", "#E6E6E6"],
+        backgroundColor: ["#3D8B7A", "#F4F4F4"],
         borderWidth: 0,
       },
     ],
   }
 
   const options = {
-    cutout: "90%",
+    cutout: "85%",
     plugins: {
-      tooltip: {
-        enabled: false,
-      },
-      legend: {
-        display: false,
-      },
+      tooltip: { enabled: false },
+      legend: { display: false },
     },
   }
 
+  const completion = getProfileCompletion(customer)
+
   return (
-    <div>
-      <div className="small:hidden pt-4">
-        <div className="text-xl-semi mb-2 small:mb-4 px-8">
-          Hello {customer?.first_name}
-        </div>
-        <div className=" items-center justify-between gap-x-8 mb-6 flex gap-x-4 py-4 px-4 w-full overflow-x-auto sm:grid sm:grid-cols-2">
-          <div className="flex flex-col gap-y-3 sm:gap-y-4 md:gap-y-6 sm:py-4 md:py-6 sm:px-6  shadow-md bg-[#FAFAFA] min-w-[250px] py-4 rounded-lg w-full px-4">
-            <div className="flex items-center gap-x-4 w-full">
-              <Avatar src="/rayvvin_pngs/Avatar2.png" size="md" />
-              <div className="flex flex-col w-full">
-                <span className="text-base">{`${customer?.first_name} ${customer?.last_name}`}</span>
-                <p className="text-xs text-[#4E4E4E] w-full">Buyer Account</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-x-4 gap-y-2 w-full justify-start text-sm text-[#4E4E4E] leading-8 items-center max-w-sm flex-wrap md:flex-nowrap">
-              <span className="flex gap-x-2 justify-center items-center border border-[#E6E6E6] px-2 py-0 rounded-lg text-xs">
-                <FontAwesomeIcon icon={faPhone} />
-                {customer?.phone}
-              </span>
-              <span className="flex gap-x-2 justify-center items-center border border-[#E6E6E6] px-2 py-0 rounded-lg text-xs">
-                <FontAwesomeIcon icon={faEnvelope} />
-
-                {customer?.email}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-y-4 shadow-md py-8 px-6 bg-[#FAFAFA] flex-1 rounded-lg w-full">
-            <div className="flex items-center gap-x-4 w-full">
-              <div className="relative w-16 h-16 justify-center items-center flex">
-                <Doughnut data={data} options={options} />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <UserIcon size={16} />
-                </div>
-              </div>
-              <div className="flex flex-col w-full gap-y-4">
-                <span className="text-2xl-semi leading-none">{`${getProfileCompletion(
-                  customer
-                )}%`}</span>
-                <p className="text-sm text-[#4E4E4E] w-full whitespace-nowrap">
-                  Completed Profile
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* <div className="flex flex-col gap-y-4 shadow-md p-6 rounded-lg w-full">
-                <h3 className="text-large-semi">Addresses</h3>
-                <div className="flex items-end gap-x-2">
-                  <span className="text-3xl-semi leading-none">
-                    {customer?.shipping_addresses?.length || 0}
-                  </span>
-                  <span className="uppercase text-base-regular text-gray-500">
-                    Saved
-                  </span>
-                </div>
-              </div> */}
-        </div>
-        <div className="text-base-regular">
-          <ul>
-            <li>
-              <Link
-                href="/account/profile"
-                className="flex items-center justify-between py-3 border-b border-gray-200 px-8"
-              >
-                <>
-                  <div className="flex items-center gap-x-2">
-                    <User size={16} />
-                    <span>Profile</span>
-                  </div>
-                  <ChevronDown className="transform -rotate-90" />
-                </>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/account/addresses"
-                className="flex items-center justify-between py-3 border-b border-gray-200 px-8"
-              >
-                <>
-                  <div className="flex items-center gap-x-2">
-                    <MapPin size={16} />
-                    <span>Addresses</span>
-                  </div>
-                  <ChevronDown className="transform -rotate-90" />
-                </>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/account/orders"
-                className="flex items-center justify-between py-3 border-b border-gray-200 px-8"
-              >
-                <>
-                  <div className="flex items-center gap-x-2">
-                    <Package size={16} />
-                    <span>Orders</span>
-                  </div>
-                  <ChevronDown className="transform -rotate-90" />
-                </>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/account"
-                className="flex items-center justify-between py-3 border-b border-gray-200 px-8"
-              >
-                <>
-                  <div className="flex items-center gap-x-2">
-                    <X size={16} color="red" />
-                    <button type="button" style={{color: "red"}} onClick={handleLogout}>
-                      Log out
-                    </button>
-                  </div>
-                  {/* <ChevronDown className="transform -rotate-90" /> */}
-                </>
-              </Link>
-            </li>
-          </ul>
+    <div className="space-y-10">
+      {/* Welcome Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl font-black text-neutral-800 tracking-tight">
+            Hello, {customer?.first_name}!
+          </h1>
+          <p className="text-xs text-neutral-400 mt-1">
+            Signed in as: <span className="font-semibold text-neutral-600">{customer?.email}</span>
+          </p>
         </div>
       </div>
 
-      <div className="hidden small:block">
-        <div className="text-xl-semi flex justify-between items-start mb-4">
-          <span>Hello {customer?.first_name}</span>
-          <span className="text-small-regular text-gray-700">
-            Signed in as:{" "}
-            <span className="font-semibold">{customer?.email}</span>
-          </span>
-        </div>
-        <div className="flex flex-col py-8 border-t border-gray-200">
-          <div className="flex flex-col gap-y-4 h-full col-span-1 row-span-2 flex-1">
-            <div className="flex items-center justify-between gap-x-8 mb-6">
-              <div className="flex flex-col gap-y-4 shadow-md min-h-[137px] p-6 rounded-lg w-full">
-                <div className="flex items-center gap-x-4 w-full">
-                  <Avatar src="/rayvvin_pngs/Avatar2.png" size="md" />
-                  <div className="flex flex-col w-full">
-                    <span className="text-base">{`${customer?.first_name} ${customer?.last_name}`}</span>
-                    <p className="text-xs text-[#4E4E4E] w-full">
-                      Buyer Account
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-x-4 w-full justify-start text-sm text-[#4E4E4E] leading-8 items-center max-w-sm">
-                  <span className="flex gap-x-2 justify-center items-center border border-[#E6E6E6] px-2 py-0 rounded-lg">
-                    <FontAwesomeIcon icon={faPhone} />
-                    {customer?.phone}
-                  </span>
-                  <span className="flex gap-x-2 justify-center items-center border border-[#E6E6E6] px-2 py-0 rounded-lg">
-                    <FontAwesomeIcon icon={faEnvelope} />
-                    {customer?.email}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-y-4 shadow-md p-6 min-h-[137px] rounded-lg w-full">
-                <div className="flex items-center gap-x-4 w-full">
-                  <div className="relative w-20 h-20 justify-center items-center flex">
-                    <Doughnut data={data} options={options} />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <UserIcon size={16} />
-                    </div>
-                  </div>
-                  <div className="flex flex-col w-full gap-y-4">
-                    <span className="text-3xl-semi leading-none">{`${getProfileCompletion(
-                      customer
-                    )}%`}</span>
-                    <p className="text-sm text-[#4E4E4E] w-full whitespace-nowrap">
-                      Completed Profile
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* <div className="flex flex-col gap-y-4 shadow-md p-6 rounded-lg w-full">
-                <h3 className="text-large-semi">Addresses</h3>
-                <div className="flex items-end gap-x-2">
-                  <span className="text-3xl-semi leading-none">
-                    {customer?.shipping_addresses?.length || 0}
-                  </span>
-                  <span className="uppercase text-base-regular text-gray-500">
-                    Saved
-                  </span>
-                </div>
-              </div> */}
-            </div>
-
-            <div className="flex flex-col gap-y-4">
-              <div className="flex items-center gap-x-2">
-                <h3 className="text-large-semi">Recent orders</h3>
-              </div>
-              <ul className="flex flex-col gap-y-4">
-                {orders ? (
-                  orders.slice(0, 5).map((order) => {
-                    return (
-                      <li key={order.id}>
-                        <Link href={`/order/details/${order.id}`}>
-                          <div className="bg-white flex justify-between items-center p-4 rounded-lg gap-x-6">
-                            <div className="flex items-center gap-x-4">
-                              <div className="flex -space-x-[70px]">
-                                {order.items.slice(0, 3).map((i) => {
-                                  return (
-                                    <div key={i.id} className="w-20 h-20">
-                                      <Thumbnail
-                                        thumbnail={order.items[0].thumbnail}
-                                        images={[]}
-                                        size="full"
-                                        classNamez="shadow-md rounded-md"
-                                      />
-                                    </div>
-                                  )
-                                })}
-                              </div>
-                              <div className="flex">
-                                {order.items.slice(0, 3).map((i) => {
-                                  return (
-                                    <div key={i.id} className="flex flex-col">
-                                      <div className="flex items-center text-small-regular text-gray-700">
-                                        <span className="text-gray-900 font-semibold xl:whitespace-nowrap">
-                                          {i.title}
-                                        </span>
-                                        <span className="ml-2">x</span>
-                                        <span>{i.quantity}</span>
-                                      </div>
-                                    </div>
-                                  )
-                                })}
-                              </div>
-                            </div>
-                            <div className="grid grid-cols-4 grid-rows-2 text-small-regular gap-x-4 flex w-full">
-                              <span className="font-semibold">Date placed</span>
-                              <span className="font-semibold">
-                                Order number
-                              </span>
-                              <span className="font-semibold">Status</span>
-                              <span className="font-semibold">
-                                Total amount
-                              </span>
-
-                              <span>
-                                {new Date(order.created_at).toDateString()}
-                              </span>
-
-                              <span>#{order.display_id}</span>
-                              <span
-                                className={clsx(
-                                  "inline-flex w-fit text-xs font-medium me-2 px-2.5 py-0.5 rounded-md",
-                                  {
-                                    "bg-green-100 text-green-800":
-                                      order.fulfillment_status == "fulfilled",
-                                    "bg-yellow-100 text-yellow-800":
-                                      order.fulfillment_status ==
-                                      "not_fulfilled",
-                                  }
-                                )}
-                              >
-                                {order.fulfillment_status}
-                              </span>
-
-                              <span>
-                                {formatAmount({
-                                  amount: order.total,
-                                  region: order.region,
-                                  includeTaxes: false,
-                                })}
-                              </span>
-                            </div>
-                            <button
-                              className="flex items-center justify-between"
-                              onClick={close}
-                            >
-                              <span className="sr-only">
-                                Go to order #{order.display_id}
-                              </span>
-                              <ChevronDown className="-rotate-90" />
-                            </button>
-                          </div>
-                        </Link>
-
-                        <div className="border-t border-gray-200 mt-4"></div>
-                      </li>
-                    )
-                  })
-                ) : (
-                  <span>No recent orders</span>
-                )}
-              </ul>
+      {/* Profile Detail Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* User Card Info */}
+        <div className="bg-white border border-neutral-100 rounded-2xl p-6 flex flex-col justify-between gap-y-4 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+          <div className="flex items-center gap-x-4">
+            <Avatar 
+              src="/rayvvin_pngs/Avatar2.png" 
+              className="w-12 h-12 border border-neutral-100 bg-neutral-50 rounded-full" 
+            />
+            <div>
+              <h3 className="text-base font-bold text-neutral-800">
+                {`${customer?.first_name} ${customer?.last_name}`}
+              </h3>
+              <span className="text-[10px] bg-neutral-100 text-neutral-500 font-bold tracking-wider px-2 py-0.5 rounded uppercase mt-0.5 inline-block">
+                Buyer Account
+              </span>
             </div>
           </div>
+
+          <div className="flex flex-wrap gap-2 pt-2">
+            {customer?.phone && (
+              <span className="inline-flex items-center gap-x-1.5 text-xs font-semibold px-3 py-1.5 bg-neutral-50 text-neutral-600 border border-neutral-100 rounded-full">
+                <FontAwesomeIcon icon={faPhone} className="text-[#3D8B7A] text-[10px]" />
+                {customer.phone}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-x-1.5 text-xs font-semibold px-3 py-1.5 bg-neutral-50 text-neutral-600 border border-neutral-100 rounded-full max-w-full overflow-hidden text-ellipsis whitespace-nowrap">
+              <FontAwesomeIcon icon={faEnvelope} className="text-[#3D8B7A] text-[10px]" />
+              {customer?.email}
+            </span>
+          </div>
+        </div>
+
+        {/* Profile Completion Chart */}
+        <div className="bg-white border border-neutral-100 rounded-2xl p-6 flex items-center justify-between shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+          <div className="space-y-1">
+            <h3 className="text-sm font-bold text-neutral-800">Profile Completion</h3>
+            <p className="text-xs text-neutral-400">
+              Keep your profile details updated.
+            </p>
+          </div>
+          
+          <div className="flex items-center gap-x-4">
+            <div className="relative w-16 h-16 flex items-center justify-center">
+              <Doughnut data={data} options={options} />
+              <div className="absolute inset-0 flex items-center justify-center text-[#3D8B7A]">
+                <UserIcon size={16} />
+              </div>
+            </div>
+            <div>
+              <span className="text-2xl font-black text-neutral-800 leading-none block">
+                {completion}%
+              </span>
+              <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block mt-0.5">
+                Completed
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Orders Section */}
+      <div className="space-y-6">
+        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+          <h3 className="text-base font-bold text-neutral-800">
+            Recent Orders
+          </h3>
+          <Link href="/account/orders" className="text-xs font-bold text-[#3D8B7A] hover:underline">
+            View all orders
+          </Link>
+        </div>
+
+        <div className="space-y-4">
+          {orders && orders.length > 0 ? (
+            orders.slice(0, 3).map((order) => {
+              const primaryItem = order.items[0]
+              const extraCount = order.items.length - 1
+              
+              return (
+                <div 
+                  key={order.id}
+                  className="bg-white border border-neutral-100 rounded-2xl p-5 hover:border-neutral-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.02)] transition-all duration-300 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6"
+                >
+                  <div className="flex items-center gap-x-4">
+                    {/* Primary Image Thumbnail */}
+                    <div className="relative w-16 h-20 bg-neutral-50 rounded-xl overflow-hidden border border-neutral-100 flex-shrink-0">
+                      <Thumbnail
+                        thumbnail={primaryItem.thumbnail}
+                        images={[]}
+                        size="full"
+                      />
+                      {extraCount > 0 && (
+                        <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-xs font-bold">
+                          +{extraCount}
+                        </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-neutral-800 max-w-xs line-clamp-1">
+                        {primaryItem.title}
+                      </h4>
+                      <p className="text-[11px] text-neutral-400 mt-1">
+                        Order #{order.display_id} • {new Date(order.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Order Metadata and Status */}
+                  <div className="flex flex-wrap items-center justify-between md:justify-end gap-x-8 gap-y-4 border-t md:border-t-0 border-neutral-50 pt-4 md:pt-0">
+                    <div className="text-left md:text-right">
+                      <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
+                        Total Amount
+                      </span>
+                      <span className="text-sm font-extrabold text-neutral-800 block mt-0.5">
+                        {formatAmount({
+                          amount: order.total,
+                          region: order.region,
+                          includeTaxes: false,
+                        })}
+                      </span>
+                    </div>
+
+                    <div className="text-left md:text-right">
+                      <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block mb-1">
+                        Status
+                      </span>
+                      <span
+                        className={clsx(
+                          "inline-flex text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border",
+                          {
+                            "bg-emerald-50 text-emerald-700 border-emerald-100":
+                              order.fulfillment_status === "fulfilled",
+                            "bg-amber-50 text-amber-700 border-amber-100":
+                              order.fulfillment_status === "not_fulfilled" || order.fulfillment_status === "partially_fulfilled",
+                          }
+                        )}
+                      >
+                        {order.fulfillment_status.replace("_", " ")}
+                      </span>
+                    </div>
+
+                    <Link 
+                      href={`/order/details/${order.id}`}
+                      className="w-8 h-8 rounded-full border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-[#3D8B7A] hover:border-[#3D8B7A] transition-colors"
+                    >
+                      <ChevronDown className="-rotate-90" />
+                    </Link>
+                  </div>
+                </div>
+              )
+            })
+          ) : (
+            <div className="bg-neutral-50 rounded-2xl py-12 px-6 text-center text-neutral-500 border border-neutral-100 flex flex-col items-center gap-y-2">
+              <Package size={28} className="text-neutral-300" />
+              <p className="text-xs font-semibold">No recent orders</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -348,27 +228,11 @@ const Overview = ({ orders, customer }: OverviewProps) => {
 
 const getProfileCompletion = (customer?: Omit<Customer, "password_hash">) => {
   let count = 0
-
-  if (!customer) {
-    return 0
-  }
-
-  if (customer.email) {
-    count++
-  }
-
-  if (customer.first_name && customer.last_name) {
-    count++
-  }
-
-  if (customer.phone) {
-    count++
-  }
-
-  if (customer.billing_address) {
-    count++
-  }
-
+  if (!customer) return 0
+  if (customer.email) count++
+  if (customer.first_name && customer.last_name) count++
+  if (customer.phone) count++
+  if (customer.billing_address) count++
   return (count / 4) * 100
 }
 

@@ -15,10 +15,10 @@ const ProfileTemplate = () => {
   }
 
   return (
-    <div className="w-full px-5">
-      <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-xl-semi">Profile</h1>
-        <p className="text-base-regular">
+    <div className="w-full px-4 md:px-6">
+      <div className="mb-8 flex flex-col gap-y-2 pb-5 border-b border-neutral-100">
+        <h1 className="text-xl md:text-2xl font-black text-neutral-800 tracking-tight">Profile Details</h1>
+        <p className="text-xs md:text-sm text-neutral-500 leading-relaxed max-w-2xl">
           View and update your profile information, including your name, email,
           and phone number. You can also update your billing address, or change
           your password.

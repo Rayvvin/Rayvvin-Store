@@ -232,6 +232,14 @@ export const CheckoutProvider = ({ children }: CheckoutProviderProps) => {
           onPaymentCompleted()
         }
       }
+
+      // Handle Coinbase redirect return
+      if (cart.payment_session?.provider_id === "coinbase") {
+        const coinbaseSuccess = urlParams.get("coinbase_success")
+        if (coinbaseSuccess === "true" || window.location.pathname.includes("success")) {
+          onPaymentCompleted()
+        }
+      }
     }
   }, [cart])
 
