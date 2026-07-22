@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
 
   return {
-    title: `${market?.market_name} - ${state?.stateName}  | Afriomarkets`,
+    title: `${market?.market_name} - ${state?.stateName}  | Rayvvin`,
     description: "Explore all of our products.",
   }
 }

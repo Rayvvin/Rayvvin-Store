@@ -30,7 +30,7 @@ export function buildOrderEmailContext(order: any) {
       last_name,
       email,
       phone,
-      companyName: process.env.COMPANY_NAME || "Afriomarket Stores",
+      companyName: process.env.COMPANY_NAME || "Rayvvin Store",
     };
   }
   
@@ -43,7 +43,7 @@ export function buildOrderEmailContext(order: any) {
       email,
       title,
       body,
-      companyName: process.env.COMPANY_NAME || "Afriomarket Stores",
+      companyName: process.env.COMPANY_NAME || "Rayvvin Store",
     };
   }
   

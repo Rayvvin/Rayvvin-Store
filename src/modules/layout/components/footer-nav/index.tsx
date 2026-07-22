@@ -15,13 +15,11 @@ const FooterNav = () => {
       <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between wrap">
         <div className="flex w-max justify-stretch">
           <Link href="/" className="text-xl-semi uppercase">
-            {/* Afriomarkets */}
             <Image
-              src="/afriomarket_pngs/afrio market - logo with tagline.png"
+              src="/rayvvin_pngs/Logo.png"
               alt={"logo"}
-              width={250}
+              width={135}
               height={35}
-              // fill
               className="object-cover rounded-lg mx-3"
             />
           </Link>
@@ -86,20 +84,16 @@ const FooterNav = () => {
             </div>
           )}
           <div className="flex flex-col gap-y-2">
-            <span className="text-base-semi">Afriomarkets</span>
+            <span className="text-base-semi">Rayvvin</span>
             <ul className="grid grid-cols-1 gap-y-2">
               <li>
-                <a
-                  href="https://home.afriomarkets.com"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <Link href="/about">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
                 <a
-                  href="https://admin.afriomarkets.com/#/login"
+                  href="https://vendor.rayvvin.com/login"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -112,7 +106,7 @@ const FooterNav = () => {
       </div>
       <div className="flex flex-col-reverse gap-y-4 justify-center xsmall:items-center xsmall:flex-row xsmall:items-end xsmall:justify-between">
         <span className="text-xsmall-regular text-gray-500">
-          © Copyright 2023 Afriomarkets
+          © Copyright 2026 Rayvvin
         </span>
         <div className="min-w-[316px] flex xsmall:justify-end">
           <CountrySelect />

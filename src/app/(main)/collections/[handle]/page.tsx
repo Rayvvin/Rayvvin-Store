@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${collection.title} | Acme Store`,
+    title: `${collection.title} | Rayvvin`,
     description: `${collection.title} collection`,
   }
 }

@@ -40,7 +40,7 @@ export async function POST(req: Request) {
         break
       case "customer_signup":
         templateName = "customerSignup"
-        subject = "Welcome to Afriomarkets!"
+        subject = "Welcome to Rayvvin!"
         toEmail = data.email
         context = buildCustSignupContext(data)
         break
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
     const htmlContent = pug.renderFile(templatePath, context)
 
     await transporter.sendMail({
-      from: `"Afriomarket Stores" <${process.env.SMTP_USER}>`,
+      from: `"Rayvvin Store" <${process.env.SMTP_USER}>`,
       to: toEmail,
       subject,
       html: htmlContent,

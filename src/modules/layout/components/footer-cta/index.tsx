@@ -14,7 +14,7 @@ const FooterCTA = () => {
             or capacity.
           </p>
           <div className="mt-6 text-white">
-            <UnderlineLink href="/">Explore Afriomarkets</UnderlineLink>
+            <UnderlineLink href="/">Explore Rayvvin</UnderlineLink>
           </div>
         </div>
 

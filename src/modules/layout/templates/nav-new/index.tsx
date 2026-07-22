@@ -106,9 +106,9 @@ const Nav = () => {
               style={{ fontFamily: "Lemon, serif" }}
             >
               <Image
-                src="/afriomarket_pngs/afrio market - logo.png"
+                src="/rayvvin_pngs/Logo.png"
                 alt={"logo"}
-                width={180}
+                width={135}
                 height={35}
                 // fill
                 className={clsx("object-cover rounded-lg mx-3 grayscale", {

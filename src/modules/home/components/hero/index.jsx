@@ -36,9 +36,9 @@ const Hero = () => {
               border: "1px solid rgba(243, 240, 200, 0.3)",
             }}
           >
-            <div className="flex p-2 w-full mb-6 bg-cover bg-[url('/afriomarket_pngs/afrio_market_-_brand_pattern_new.png')]"></div>
+            <div className="flex p-2 w-full mb-6 bg-cover"></div>
             <Image
-              src="/afriomarket_pngs/afrio market - logo with tagline.png"
+              src="/rayvvin_pngs/Logo.png"
               alt={"logo"}
               // width={300}
               // height={55}
@@ -46,7 +46,7 @@ const Hero = () => {
               fill
               className={"!relative object-cover mx-16 max-w-64 !w-[300px] sm:!w-[330px] md:!w-[350px] lg:!w-[3800px] xl:!w-[400px]"}
             />
-            <div className="flex p-2 w-full bg-cover mt-6 bg-[url('/afriomarket_pngs/afrio_market_-_brand_pattern_new.png')]"></div>
+            <div className="flex p-2 w-full bg-cover mt-6"></div>
           </div>
 
           <Image
@@ -92,13 +92,13 @@ const Hero = () => {
               className="text-2xl-semi mb-0 drop-shadow-md shadow-black"
               style={{ fontFamily: "Lemon" }}
             >
-              Afriomarkets:
+              Rayvvin:
             </h1>
             <h2
               className="text-lg-semi mb-4 drop-shadow-md shadow-black"
               style={{ fontFamily: "Lemon" }}
             >
-              Africa&apos;s frontline Market Explorer
+              Premium E-commerce Marketplace
             </h2>
             <p className="text-base-regular max-w-[24rem] mb-6 drop-shadow-md shadow-black">
               We Envision The Africa where technology marries culture in all its

@@ -20,7 +20,7 @@ import useStoreCategories from "@lib/hooks/use-store-categories"
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Shop all available models only at the Afriomarkets. Worldwide Shipping. Secure Payment.",
+    "Shop all available models at Rayvvin. Worldwide Shipping. Secure Payment.",
 }
 
 
