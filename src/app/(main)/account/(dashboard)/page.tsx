@@ -1,11 +1,10 @@
-import OverviewTemplate from "@modules/account/templates/overview-template"
 import { Metadata } from "next"
+import { ShopperAccountView } from "@modules/rayvvin/pages/ShopperAccountView"
 
 export const metadata: Metadata = {
-  title: "Account",
-  description: "Overview of your account activity.",
+  title: "My UK Account & Orders",
 }
 
-export default function Account() {
-  return <OverviewTemplate />
+export default function AccountPage() {
+  return <ShopperAccountView />
 }

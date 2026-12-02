@@ -1,11 +1,11 @@
 import { Metadata } from "next"
-import StoreTemplate from "@modules/store/templates"
+import { UkShopsDirectoryView } from "@modules/rayvvin/pages/UkShopsViews"
 
 export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+  title: "UK Partner Shops",
+  description: "Browse verified African & Nigerian produce shops across London, Manchester, Birmingham, Lincoln, and the UK.",
 }
 
-export default function StorePage() {
-  return <StoreTemplate />
+export default function StoresPage() {
+  return <UkShopsDirectoryView />
 }

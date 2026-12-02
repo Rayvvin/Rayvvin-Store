@@ -1,11 +1,5 @@
-import AddressesTemplate from "@modules/account/templates/addresses-template"
-import { Metadata } from "next"
+import { ShopperAccountView } from "@modules/rayvvin/pages/ShopperAccountView"
 
-export const metadata: Metadata = {
-  title: "Addresses",
-  description: "View your addresses",
-}
-
-export default function Addresses() {
-  return <AddressesTemplate />
+export default function AccountAddressesPage() {
+  return <ShopperAccountView />
 }

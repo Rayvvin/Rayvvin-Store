@@ -1,11 +1,10 @@
-import CartTemplate from "@modules/cart/templates"
 import { Metadata } from "next"
+import { UkCheckoutView } from "@modules/rayvvin/pages/UkCheckoutView"
 
 export const metadata: Metadata = {
-  title: "Shopping Bag",
-  description: "View your shopping bag",
+  title: "UK Basket & Checkout",
 }
 
-export default function Cart() {
-  return <CartTemplate />
+export default function CartPage() {
+  return <UkCheckoutView />
 }

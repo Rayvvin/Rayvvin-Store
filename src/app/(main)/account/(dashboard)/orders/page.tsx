@@ -1,11 +1,10 @@
-import OrdersTemplate from "@modules/account/templates/orders-template"
 import { Metadata } from "next"
+import { ShopperAccountView } from "@modules/rayvvin/pages/ShopperAccountView"
 
 export const metadata: Metadata = {
-  title: "Orders",
-  description: "Overview of your previous orders..",
+  title: "My UK Orders",
 }
 
-export default function Orders() {
-  return <OrdersTemplate />
+export default function AccountOrdersPage() {
+  return <ShopperAccountView />
 }

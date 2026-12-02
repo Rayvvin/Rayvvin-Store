@@ -1,11 +1,5 @@
-import ProfileTemplate from "@modules/account/templates/profile-template"
-import { Metadata } from "next"
+import { ShopperAccountView } from "@modules/rayvvin/pages/ShopperAccountView"
 
-export const metadata: Metadata = {
-  title: "Profile",
-  description: "View and edit your Rayvvin profile.",
-}
-
-export default function Profile() {
-  return <ProfileTemplate />
+export default function AccountProfilePage() {
+  return <ShopperAccountView />
 }

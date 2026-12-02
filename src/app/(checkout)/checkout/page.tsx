@@ -1,10 +1,20 @@
-import CheckoutTemplate from "@modules/checkout/templates"
 import { Metadata } from "next"
+import { StorefrontHeader } from "@modules/rayvvin/components/StorefrontHeader"
+import { StorefrontFooter } from "@modules/rayvvin/components/StorefrontFooter"
+import { UkCheckoutView } from "@modules/rayvvin/pages/UkCheckoutView"
 
 export const metadata: Metadata = {
-  title: "Checkout",
+  title: "Protected UK Checkout (£ GBP)",
 }
 
-export default function Checkout() {
-  return <CheckoutTemplate />
+export default function CheckoutPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6]">
+      <StorefrontHeader />
+      <main className="flex-1">
+        <UkCheckoutView />
+      </main>
+      <StorefrontFooter />
+    </div>
+  )
 }

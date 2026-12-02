@@ -1,38 +1,5 @@
-import { getCategoryByHandle } from "@lib/data"
-import CategoryTemplate from "@modules/categories/templates"
-import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { CatalogueExplorerView } from "@modules/rayvvin/pages/CatalogueExplorerView"
 
-type Props = {
-  params: {
-    category: string
-    subcategory: string
-  }
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { product_categories } = await getCategoryByHandle(
-    `${params.category}/${params.subcategory}`
-  ).catch((err) => {
-    notFound()
-  })
-
-  const category = product_categories[0]
-
-  return {
-    title: `${category.name} | Rayvvin`,
-    description: `${category.name} category`,
-  }
-}
-
-export default async function CategoryPage({ params }: Props) {
-  const { product_categories, parent } = await getCategoryByHandle(
-    `${params.category}/${params.subcategory}`
-  ).catch((err) => {
-    notFound()
-  })
-
-  const category = product_categories[0]
-
-  return <CategoryTemplate category={category} parent={parent} />
+export default function SubcategoryPage({ params }: { params: { category: string } }) {
+  return <CatalogueExplorerView initialCategorySlug={params.category} />
 }

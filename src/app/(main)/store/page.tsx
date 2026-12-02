@@ -1,11 +1,10 @@
 import { Metadata } from "next"
-import StoreTemplate from "@modules/store/templates"
+import { CatalogueExplorerView } from "@modules/rayvvin/pages/CatalogueExplorerView"
 
 export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+  title: "Shop UK Aisles",
 }
 
 export default function StorePage() {
-  return <StoreTemplate />
+  return <CatalogueExplorerView />
 }

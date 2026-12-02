@@ -1,7 +1,5 @@
-import Footer from "@modules/layout/templates/footer"
-// import Nav from "@modules/layout/templates/nav"
-import Nav from "@modules/layout/templates/nav-new"
-import { ToastContainer } from "react-toastify"
+import { StorefrontHeader } from "@modules/rayvvin/components/StorefrontHeader"
+import { StorefrontFooter } from "@modules/rayvvin/components/StorefrontFooter"
 
 export default function PageLayout({
   children,
@@ -9,10 +7,10 @@ export default function PageLayout({
   children: React.ReactNode
 }) {
   return (
-    <main className="relative bg-[#FAFAFA]">
-      <Nav />
-      {children}
-      <Footer />
-    </main>
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6]">
+      <StorefrontHeader />
+      <main className="flex-1">{children}</main>
+      <StorefrontFooter />
+    </div>
   )
 }

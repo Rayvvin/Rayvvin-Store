@@ -1,96 +1,81 @@
 import { Metadata } from "next"
+import Link from "next/link"
+import { ShieldCheck, Snowflake, Store, Truck } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "All you need to know about us",
+  title: "About Rayvvin UK",
+  description:
+    "How Rayvvin connects UK African & Nigerian diaspora households with verified British neighbourhood grocers.",
 }
 
-export default function About() {
+export default function AboutPage() {
   return (
-    <div className="bg-gray-50 py-8 md:py-12">
-      <div className="content-container">
-        <h1 className="text-2xl font-bold mb-4">About Us</h1>
-        <p className="mb-4">
-          Welcome to <em>Rayvvin</em>, your premier e-commerce platform
-          dedicated to connecting African vendors with African customers. Based
-          in the United Kingdom, Rayvvin is more than just a marketplace—it&apos;s a
-          movement to empower small and medium-sized African businesses by
-          providing them with a global platform to showcase their products and
-          services.
-        </p>
-        <p className="mb-4">
-          From authentic African groceries to unique handmade crafts, fashion,
-          beauty products, and more, Rayvvin brings the richness of African
-          culture and entrepreneurship to your fingertips. Our mission is to
-          scale African businesses, foster economic growth, and create a
-          seamless shopping experience for customers who value quality,
-          authenticity, and community.
-        </p>
-        <p className="mb-4">
-          At Rayvvin, we believe in the power of connection. By bridging the gap
-          between vendors and customers, we aim to celebrate African heritage,
-          support local economies, and make African products accessible to
-          everyone, everywhere.
-        </p>
-        <p className="mb-4">
-          Join us in our journey to uplift African businesses and discover the
-          vibrant world of African commerce.
-        </p>
+    <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#2C7865]">
+        ABOUT RAYVVIN UK
       </div>
-      <div className="content-container">
-        <h1 className="text-2xl font-bold mb-4">About Your Account</h1>
-        <p className="mb-4">
-          Creating an account on Rayvvin is your gateway to a seamless shopping
-          experience. Here&apos;s what you need to know:
-        </p>
-        <p className="mb-4">
-          <strong>1. Account Creation:</strong>
-        </p>
-        <ul className="list-disc list-inside mb-4">
-          <li>Sign up using your email address or social media accounts.</li>
-          <li>
-            Provide necessary details such as your name, phone number, and
-            shipping address.
-          </li>
-        </ul>
-        <p className="mb-4">
-          <strong>2. Benefits of an Account:</strong>
-        </p>
-        <ul className="list-disc list-inside mb-4">
-          <li>Track your orders and view purchase history.</li>
-          <li>Save your favorite products and vendors for easy access.</li>
-          <li>Receive personalized recommendations and exclusive offers.</li>
-        </ul>
-        <p className="mb-4">
-          <strong>3. Account Security:</strong>
-        </p>
-        <ul className="list-disc list-inside mb-4">
-          <li>Choose a strong password and keep it confidential.</li>
-          <li>Enable two-factor authentication for added security.</li>
-        </ul>
-        <p className="mb-4">
-          <strong>4. Managing Your Account:</strong>
-        </p>
-        <ul className="list-disc list-inside mb-4">
-          <li>
-            Update your personal information, payment methods, and shipping
-            addresses at any time.
-          </li>
-          <li>Opt in or out of marketing communications.</li>
-        </ul>
-        <p className="mb-4">
-          <strong>5. Deleting Your Account:</strong>
-        </p>
-        <ul className="list-disc list-inside mb-4">
-          <li>
-            You can delete your account at any time by contacting our support
-            team.
-          </li>
-        </ul>
-        <p className="mb-4">
-          For assistance with your account, please email us at{" "}
-          <em>admin@rayvvin.com</em>.
-        </p>
+      <h1 className="font-editorial mt-2 text-4xl font-semibold text-[#09322C]">
+        Bringing Britain&apos;s trusted African grocery shops to every UK doorstep.
+      </h1>
+      <p className="mt-4 text-base leading-relaxed text-[#3E5851]">
+        Rayvvin was built for African and Nigerian diaspora households across the United Kingdom.
+        Whether you live in Peckham, Brixton, Manchester, Birmingham, Lincoln, Leeds, or Aberdeen,
+        Rayvvin lets you shop authentic fresh yams, plantains, swallow flours, unrefined palm oil,
+        smoked fish, halal meats, and spices directly from independent UK shops in transparent £ GBP.
+      </p>
+
+      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {[
+          {
+            icon: Store,
+            title: "Verified UK Neighbourhood Shops",
+            desc: "Every merchant on Rayvvin trades from a registered UK storefront with clear FSA Food Hygiene ratings and opening hours.",
+          },
+          {
+            icon: Snowflake,
+            title: "Cold-Chain Quality Care",
+            desc: "Fresh leafy greens, chilled meats, and frozen seafood are clearly tagged (0–5°C / -18°C) and packed with insulated gel packs.",
+          },
+          {
+            icon: Truck,
+            title: "Royal Mail, DPD & Click & Collect",
+            desc: "Choose next-day UK courier delivery straight to your postcode or free in-store Click & Collect at your local shop.",
+          },
+          {
+            icon: ShieldCheck,
+            title: "Built Around £ GBP",
+            desc: "Zero hidden currency conversions, server-verified GBP pricing, and Faster Payments payouts supporting independent British grocers.",
+          },
+        ].map((item) => {
+          const Icon = item.icon
+          return (
+            <div
+              key={item.title}
+              className="rounded-3xl border border-[#DEE6E1] bg-white p-6 shadow-card"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E7F4EF] text-[#2C7865]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h2 className="mt-4 text-base font-extrabold text-[#09322C]">{item.title}</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#566B65]">{item.desc}</p>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link
+          href="/products"
+          className="rounded-full bg-[#09322C] px-7 py-3 text-sm font-bold text-white hover:bg-[#124A42]"
+        >
+          Shop UK Produce Aisles
+        </Link>
+        <Link
+          href="/stores"
+          className="rounded-full border border-[#09322C] px-7 py-3 text-sm font-bold text-[#09322C] hover:bg-[#E7F4EF]"
+        >
+          Explore Partner Shops
+        </Link>
       </div>
     </div>
   )

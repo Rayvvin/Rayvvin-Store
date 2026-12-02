@@ -1,11 +1,10 @@
-import LoginTemplate from "@modules/account/templates/login-template"
 import { Metadata } from "next"
+import { ShopperAccountView } from "@modules/rayvvin/pages/ShopperAccountView"
 
 export const metadata: Metadata = {
-  title: "Sign in",
-  description: "Sign in to your Rayvvin account.",
+  title: "Sign In",
 }
 
-export default function Login() {
-  return <LoginTemplate />
+export default function AccountLoginPage() {
+  return <ShopperAccountView />
 }

@@ -1,9 +1,7 @@
-import AccountLayout from "@modules/account/templates/account-layout"
-
-export default function AccountPageLayout({
+export default function AccountDashboardLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <AccountLayout>{children}</AccountLayout>
+  return <>{children}</>
 }
