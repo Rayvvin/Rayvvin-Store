@@ -79,35 +79,46 @@ export const CatalogueExplorerView: React.FC<{ initialCategorySlug?: string }> =
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div>
-          <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#2C7865]">
-            RAYVVIN UK PRODUCE AISLES
-          </div>
-          <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#09322C] sm:text-4xl">
-            Shop Authentic African Groceries
-          </h1>
-          <p className="mt-1 text-sm text-[#566B65]">
-            {loading ? "Loading UK produce…" : `${visible.length} item(s) available in £ GBP`}
-          </p>
-        </div>
+      <div className="mb-8 overflow-hidden rounded-[28px] border border-[#E6DFD3] bg-white shadow-card-warm">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8">
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C9582B]">
+                RAYVVIN UK PRODUCE AISLES
+              </div>
+              <h1 className="font-editorial mt-1.5 text-3xl font-semibold text-[#0A2E28] sm:text-4xl">
+                Shop Authentic <span className="italic font-normal">African Groceries</span>
+              </h1>
+              <p className="mt-2 text-sm text-[#5B7069]">
+                {loading ? "Loading UK produce…" : `${visible.length} item(s) available in £ GBP across Britain`}
+              </p>
+            </div>
 
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-[#566B65]" />
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="rounded-xl border border-[#DEE6E1] bg-white px-3.5 py-2 text-xs font-bold text-[#09322C] outline-none focus:border-[#2C7865]"
-          >
-            <option value="newest">Featured &amp; Fresh</option>
-            <option value="price_asc">Price: Low to High (£)</option>
-            <option value="price_desc">Price: High to Low (£)</option>
-          </select>
+            <div className="mt-5 flex items-center gap-2">
+              <SlidersHorizontal className="h-4 w-4 text-[#5B7069]" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="rounded-full border border-[#DFD7C9] bg-[#FBF8F2] px-4 py-2 text-xs font-bold text-[#0A2E28] outline-none focus:border-[#1F6E5C]"
+              >
+                <option value="newest">Featured &amp; Fresh</option>
+                <option value="price_asc">Price: Low to High (£)</option>
+                <option value="price_desc">Price: High to Low (£)</option>
+              </select>
+            </div>
+          </div>
+          <div className="relative hidden lg:col-span-4 lg:block">
+            <img
+              src="/rayvvin-editorial/editorial-spices-pantry.jpg"
+              alt="West African spices and pantry staples"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="mb-8 space-y-4 rounded-2xl border border-[#DEE6E1] bg-white p-4">
+      <div className="mb-8 space-y-4 rounded-[24px] border border-[#E6DFD3] bg-white p-4 shadow-card-warm">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#566B65]" />

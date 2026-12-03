@@ -48,18 +48,29 @@ export const UkShopsDirectoryView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#2C7865]">
-          VERIFIED BRITISH NEIGHBOURHOOD GROCERS
+      <div className="mb-8 overflow-hidden rounded-[28px] border border-[#E6DFD3] bg-white shadow-card-warm">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="p-6 sm:p-8 lg:col-span-7">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C9582B]">
+              VERIFIED BRITISH NEIGHBOURHOOD GROCERS
+            </div>
+            <h1 className="font-editorial mt-1.5 text-3xl font-semibold text-[#0A2E28] sm:text-4xl">
+              UK African <span className="italic font-normal">Produce Shops</span>
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5B7069]">
+              Discover trusted African &amp; Nigerian supermarkets, halal butchers, fresh produce
+              grocers, and herbal stores across London, Manchester, Birmingham, Lincoln, Leeds, and
+              beyond.
+            </p>
+          </div>
+          <div className="relative hidden lg:col-span-5 lg:block">
+            <img
+              src="/rayvvin-editorial/editorial-uk-grocer.jpg"
+              alt="Sunlit UK African produce shop interior"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
-        <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#09322C] sm:text-4xl">
-          UK African Produce Shops
-        </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#566B65]">
-          Discover trusted African &amp; Nigerian supermarkets, halal butchers, fresh produce
-          grocers, and herbal stores across London, Manchester, Birmingham, Lincoln, Leeds, and
-          beyond.
-        </p>
       </div>
 
       <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-[#DEE6E1] bg-white p-4 sm:flex-row sm:items-center">
@@ -109,21 +120,20 @@ export const UkShopsDirectoryView: React.FC = () => {
               className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#DEE6E1] bg-white transition hover:-translate-y-0.5 hover:border-[#2C7865] hover:shadow-elevated"
             >
               <div>
-                <div className="relative h-28 w-full bg-gradient-to-r from-[#09322C] to-[#1D5A4E]">
-                  {shop.bannerUrl && (
-                    <img
-                      src={shop.bannerUrl}
-                      alt=""
-                      className="h-full w-full object-cover opacity-85"
-                    />
-                  )}
+                <div className="relative h-32 w-full overflow-hidden bg-[#EFE7DA]">
+                  <img
+                    src={shop.bannerUrl || "/rayvvin-editorial/editorial-uk-grocer.jpg"}
+                    alt={shop.name}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07241F]/65 via-transparent to-transparent" />
                   <div className="absolute right-3 top-3 flex gap-1.5">
                     {shop.foodHygieneRating && shop.foodHygieneRating !== "na" && (
-                      <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-[#09322C]">
+                      <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-[#0A2E28]">
                         FSA {shop.foodHygieneRating}
                       </span>
                     )}
-                    <span className="rounded-full bg-[#09322C]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#9EE0C9]">
+                    <span className="rounded-full bg-[#0A2E28]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#A7E6D0]">
                       {shop.tradingStatus}
                     </span>
                   </div>
@@ -239,11 +249,14 @@ export const UkShopfrontView: React.FC<{ storeId: string }> = ({ storeId }) => {
       </Link>
 
       {/* Shop Banner Card */}
-      <div className="overflow-hidden rounded-3xl border border-[#DEE6E1] bg-white shadow-card">
-        <div className="relative h-40 w-full bg-gradient-to-r from-[#09322C] via-[#124A42] to-[#2C7865] sm:h-52">
-          {shop.bannerUrl && (
-            <img src={shop.bannerUrl} alt={shop.name} className="h-full w-full object-cover" />
-          )}
+      <div className="overflow-hidden rounded-[28px] border border-[#E6DFD3] bg-white shadow-editorial">
+        <div className="relative h-44 w-full overflow-hidden bg-[#EFE7DA] sm:h-56">
+          <img
+            src={shop.bannerUrl || "/rayvvin-editorial/editorial-uk-grocer.jpg"}
+            alt={shop.name}
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07241F]/55 via-transparent to-transparent" />
         </div>
 
         <div className="p-6 sm:p-8">

@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-GB">
-      <body className="min-h-screen bg-[#FAF9F6] text-[#09322C] antialiased">
+      <body className="min-h-screen bg-[#FBF8F2] text-[#0A2E28] antialiased selection:bg-[#C9582B]/20 selection:text-[#0A2E28]">
         <RayvvinStoreProvider>
           {children}
           <Toaster richColors position="bottom-right" />

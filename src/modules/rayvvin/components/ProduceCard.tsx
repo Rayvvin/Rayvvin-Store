@@ -16,54 +16,62 @@ export const ProduceCard: React.FC<{ product: StorefrontProduct }> = ({ product 
     : undefined
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE6E1] bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#2C7865]/60 hover:shadow-elevated">
-      <Link
-        href={`/products/${encodeURIComponent(product.handle)}`}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F4F1]"
-      >
-        {product.thumbnail ? (
-          <img
-            src={product.thumbnail}
-            alt={product.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#8FA8A0]">
-            Rayvvin UK Produce
-          </div>
-        )}
+    <div className="group flex flex-col overflow-hidden rounded-[22px] border border-[#E6DFD3] bg-white shadow-card-warm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9BFA9] hover:shadow-editorial">
+      {/* Lush Warm-Bone Photo Frame */}
+      <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#F4EFE6] sm:aspect-[5/4]">
+        <Link
+          href={`/products/${encodeURIComponent(product.handle)}`}
+          className="block h-full w-full"
+        >
+          {product.thumbnail ? (
+            <img
+              src={product.thumbnail}
+              alt={product.title}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
+            />
+          ) : (
+            <img
+              src="/rayvvin-editorial/editorial-spices-pantry.jpg"
+              alt={product.title}
+              loading="lazy"
+              className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105"
+            />
+          )}
+        </Link>
 
-        {/* Top Badges */}
-        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+        {/* Subtle Top Editorial Badges */}
+        <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
           {product.storageType === "chilled" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sky-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
-              <Thermometer className="h-3 w-3" /> Chilled 0–5°C
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-bold text-sky-900 shadow-sm backdrop-blur-md">
+              <Thermometer className="h-3 w-3 text-sky-600" /> Chilled
             </span>
           )}
           {product.storageType === "frozen" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
-              <Snowflake className="h-3 w-3" /> Frozen -18°C
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-bold text-indigo-900 shadow-sm backdrop-blur-md">
+              <Snowflake className="h-3 w-3 text-indigo-600" /> Frozen
             </span>
           )}
           {product.dietaryTags.includes("Halal") && (
-            <span className="rounded-full bg-[#09322C]/90 px-2.5 py-0.5 text-[10px] font-bold text-[#9EE0C9]">
+            <span className="rounded-full bg-[#0A2E28]/90 px-2.5 py-1 text-[10px] font-bold text-[#A7E6D0] backdrop-blur-md">
               Halal
             </span>
           )}
         </div>
 
+        {/* Floating Pack Sizes Chip */}
         {product.variants.length > 1 && (
-          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#09322C] shadow-xs">
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-[#FBF8F2]/92 px-2.5 py-0.5 text-[10px] font-bold text-[#0A2E28] shadow-sm backdrop-blur-md">
             {product.variants.length} pack sizes
           </span>
         )}
-      </Link>
+      </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
+      {/* Editorial Body */}
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         <Link
           href={product.storeId ? `/stores/${product.storeId}` : "/stores"}
-          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2C7865] hover:underline"
+          className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1F6E5C] hover:text-[#C9582B]"
         >
           <Store className="h-3 w-3 shrink-0" />
           <span className="truncate">{product.storeName}</span>
@@ -71,12 +79,12 @@ export const ProduceCard: React.FC<{ product: StorefrontProduct }> = ({ product 
 
         <Link
           href={`/products/${encodeURIComponent(product.handle)}`}
-          className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-[#09322C] group-hover:text-[#2C7865]"
+          className="mt-1.5 line-clamp-2 font-editorial text-[15px] font-semibold leading-snug text-[#0A2E28] transition group-hover:text-[#C9582B] sm:text-base"
         >
           {product.title}
         </Link>
 
-        <div className="mt-1 text-[11px] text-[#566B65]">
+        <div className="mt-1 text-[11px] font-medium text-[#6B7E77]">
           {[
             product.packSize || (product.weightGrams ? `${product.weightGrams}g` : ""),
             ORIGIN_NAMES[product.originCountry] || "",
@@ -85,9 +93,9 @@ export const ProduceCard: React.FC<{ product: StorefrontProduct }> = ({ product 
             .join(" · ") || "UK Dispatched"}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-1.5 pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#F0EAE0] pt-3.5">
           <div className="min-w-0">
-            <div className="text-sm font-extrabold text-[#09322C] sm:text-base">
+            <div className="font-mono-price text-[15px] font-bold tracking-tight text-[#0A2E28] sm:text-base">
               {formatGbpPence(product.pricePence)}
             </div>
             {!product.inStock && (
@@ -95,20 +103,23 @@ export const ProduceCard: React.FC<{ product: StorefrontProduct }> = ({ product 
             )}
           </div>
 
-          {product.inStock && primaryVariant && (
-            existingLine ? (
-              <div className="inline-flex shrink-0 items-center rounded-full bg-[#09322C] text-white">
+          {product.inStock &&
+            primaryVariant &&
+            (existingLine ? (
+              <div className="inline-flex shrink-0 items-center rounded-full bg-[#0A2E28] text-white shadow-sm">
                 <button
                   onClick={() => updateQty(primaryVariant.id, existingLine.quantity - 1)}
-                  className="px-2 py-1.5 hover:text-[#9EE0C9] sm:px-2.5"
+                  className="px-2.5 py-1.5 transition hover:text-[#A7E6D0]"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
-                <span className="px-1 text-xs font-extrabold">{existingLine.quantity}</span>
+                <span className="font-mono-price px-1 text-xs font-bold">
+                  {existingLine.quantity}
+                </span>
                 <button
                   onClick={() => updateQty(primaryVariant.id, existingLine.quantity + 1)}
-                  className="px-2 py-1.5 hover:text-[#9EE0C9] sm:px-2.5"
+                  className="px-2.5 py-1.5 transition hover:text-[#A7E6D0]"
                   aria-label="Increase quantity"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -117,12 +128,12 @@ export const ProduceCard: React.FC<{ product: StorefrontProduct }> = ({ product 
             ) : (
               <button
                 onClick={() => addItem(product, primaryVariant, 1)}
-                className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full bg-[#E7F4EF] px-3 py-1.5 text-xs font-extrabold text-[#09322C] transition hover:bg-[#09322C] hover:text-white sm:px-3.5"
+                className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-[#DFD7C9] bg-[#F7F2E8] px-3.5 py-1.5 text-xs font-extrabold text-[#0A2E28] transition hover:border-[#0A2E28] hover:bg-[#0A2E28] hover:text-white"
               >
-                <Plus className="h-3.5 w-3.5" /> Add
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add</span>
               </button>
-            )
-          )}
+            ))}
         </div>
       </div>
     </div>

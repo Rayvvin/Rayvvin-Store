@@ -1,14 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
-    background-color: #faf9f6;
-    color: #09322c;
+    background-color: #fbf8f2;
+    color: #0a2e28;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -27,6 +31,19 @@
 
 .font-editorial {
   font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono-price {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-editorial {
+  box-shadow: 0 22px 50px -24px rgba(10, 46, 40, 0.22), 0 4px 14px -6px rgba(10, 46, 40, 0.08);
+}
+
+.shadow-card-warm {
+  box-shadow: 0 10px 30px -18px rgba(10, 46, 40, 0.16), 0 1px 3px rgba(10, 46, 40, 0.05);
 }
 
 .safe-pb {
