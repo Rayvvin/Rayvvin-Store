@@ -346,6 +346,30 @@ export const ProductDetailView: React.FC<{ handle: string }> = ({ handle }) => {
           </div>
         </section>
       )}
+
+      {/* Sticky Mobile Quick-Add Bar above Mobile Bottom Nav */}
+      {product.inStock && (
+        <div className="fixed inset-x-0 bottom-[60px] z-30 border-t border-[#DEE6E1] bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md md:hidden">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="truncate text-xs font-bold text-[#09322C]">{product.title}</div>
+              <div className="text-sm font-extrabold text-[#2C7865]">
+                {formatGbpPence(unitPrice * qty)}
+              </div>
+            </div>
+            <button
+              onClick={() => {
+                addItem(product, selectedVariant || undefined, qty)
+                setBasketOpen(true)
+              }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#09322C] px-5 py-2.5 text-xs font-extrabold text-white"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-[#9EE0C9]" />
+              Add ({qty})
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

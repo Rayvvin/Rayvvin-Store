@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CheckoutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6]">
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] pb-16 md:pb-0">
       <StorefrontHeader />
       <main className="flex-1">
         <UkCheckoutView />

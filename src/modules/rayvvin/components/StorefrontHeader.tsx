@@ -2,9 +2,11 @@
 
 import React, { useMemo, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   ArrowRight,
+  Home,
+  LayoutGrid,
   MapPin,
   Minus,
   Plus,
@@ -26,6 +28,7 @@ const FREE_DELIVERY_PENCE = 6000
 
 export const StorefrontHeader: React.FC = () => {
   const router = useRouter()
+  const pathname = usePathname() || "/"
   const {
     items,
     itemCount,
@@ -204,7 +207,7 @@ export const StorefrontHeader: React.FC = () => {
             className="fixed inset-0 bg-[#051B18]/55 backdrop-blur-[2px]"
             onClick={() => setBasketOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF9F6] shadow-2xl">
+          <div className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-[#FAF9F6] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#DEE6E1] bg-white px-5 py-4">
               <div>
                 <h2 className="font-editorial text-xl font-semibold text-[#09322C]">
@@ -346,7 +349,7 @@ export const StorefrontHeader: React.FC = () => {
 
             {/* Footer Totals + Promo + Checkout */}
             {items.length > 0 && (
-              <div className="border-t border-[#DEE6E1] bg-white p-5">
+              <div className="border-t border-[#DEE6E1] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 {appliedPromo ? (
                   <div className="mb-3 flex items-center justify-between rounded-xl bg-[#E7F4EF] px-3 py-2 text-xs font-bold text-[#09322C]">
                     <span className="inline-flex items-center gap-1.5">
@@ -461,6 +464,73 @@ export const StorefrontHeader: React.FC = () => {
           </div>
         </div>
       )}
+      {/* Native Sticky Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#DEE6E1] bg-white/95 px-1 pt-1.5 backdrop-blur-md safe-pb md:hidden"
+      >
+        {[
+          { href: "/", label: "Home", icon: Home, active: pathname === "/" },
+          {
+            href: "/products",
+            label: "Aisles",
+            icon: LayoutGrid,
+            active: pathname.startsWith("/products") || pathname.startsWith("/store"),
+          },
+          {
+            href: "/stores",
+            label: "UK Shops",
+            icon: Store,
+            active: pathname.startsWith("/stores"),
+          },
+        ].map((tab) => {
+          const Icon = tab.icon
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={`flex min-h-[46px] flex-col items-center justify-center rounded-xl text-[10px] font-bold transition ${
+                tab.active ? "bg-[#E7F4EF] text-[#09322C]" : "text-[#566B65]"
+              }`}
+            >
+              <Icon
+                className={`mb-0.5 h-[18px] w-[18px] ${
+                  tab.active ? "text-[#2C7865]" : "text-[#566B65]"
+                }`}
+              />
+              <span>{tab.label}</span>
+            </Link>
+          )
+        })}
+
+        <button
+          type="button"
+          onClick={() => setBasketOpen(true)}
+          className="relative flex min-h-[46px] flex-col items-center justify-center rounded-xl text-[10px] font-bold text-[#566B65] active:bg-[#E7F4EF]"
+        >
+          <ShoppingBag className="mb-0.5 h-[18px] w-[18px] text-[#09322C]" />
+          <span>Basket</span>
+          {itemCount > 0 && (
+            <span className="absolute right-3 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D96B27] px-1 text-[9px] font-extrabold text-white">
+              {itemCount > 99 ? "99+" : itemCount}
+            </span>
+          )}
+        </button>
+
+        <Link
+          href="/account"
+          className={`flex min-h-[46px] flex-col items-center justify-center rounded-xl text-[10px] font-bold transition ${
+            pathname.startsWith("/account") ? "bg-[#E7F4EF] text-[#09322C]" : "text-[#566B65]"
+          }`}
+        >
+          <User
+            className={`mb-0.5 h-[18px] w-[18px] ${
+              pathname.startsWith("/account") ? "text-[#2C7865]" : "text-[#566B65]"
+            }`}
+          />
+          <span>{shopper ? "Orders" : "Account"}</span>
+        </Link>
+      </nav>
     </>
   )
 }

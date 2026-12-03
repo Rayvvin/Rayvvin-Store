@@ -114,7 +114,7 @@ export const HomeMarketplaceView: React.FC = () => {
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#52D1A6]/12 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#D96B27]/12 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
           <div className="lg:col-span-7">
             <button
               onClick={() => setPostcodeModalOpen(true)}
@@ -162,14 +162,14 @@ export const HomeMarketplaceView: React.FC = () => {
               </button>
             </form>
 
-            {/* Popular Diaspora Chips */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-[#8FB3A7]">Popular in the UK:</span>
+            {/* Popular Diaspora Chips (horizontal swipe rail on mobile) */}
+            <div className="no-scrollbar mt-4 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+              <span className="shrink-0 text-xs font-semibold text-[#8FB3A7]">Popular:</span>
               {QUICK_SEARCH_CHIPS.map((term) => (
                 <Link
                   key={term}
                   href={`/products?q=${encodeURIComponent(term)}`}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#D6EAE3] transition hover:border-[#52D1A6] hover:bg-white/10"
+                  className="shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#D6EAE3] transition hover:border-[#52D1A6] hover:bg-white/10"
                 >
                   {term}
                 </Link>

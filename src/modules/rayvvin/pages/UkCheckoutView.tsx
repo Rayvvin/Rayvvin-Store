@@ -157,13 +157,26 @@ export const UkCheckoutView: React.FC = () => {
         <ArrowLeft className="h-3.5 w-3.5" /> Continue Shopping
       </Link>
 
-      <div className="mb-8">
+      <div className="mb-6 sm:mb-8">
         <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#2C7865]">
           PROTECTED UK CHECKOUT · £ GBP
         </div>
-        <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#09322C]">
+        <h1 className="font-editorial mt-1 text-2xl font-semibold text-[#09322C] sm:text-3xl">
           Delivery &amp; UK Fulfilment
         </h1>
+      </div>
+
+      {/* Compact Mobile Order Total Strip */}
+      <div className="mb-5 flex items-center justify-between rounded-2xl border border-[#DEE6E1] bg-[#E7F4EF]/70 px-4 py-3 lg:hidden">
+        <div className="text-xs font-semibold text-[#09322C]">
+          <span className="font-extrabold">
+            {items.reduce((s, i) => s + i.quantity, 0)} item(s)
+          </span>{" "}
+          from {shopCount} UK shop{shopCount > 1 ? "s" : ""}
+        </div>
+        <div className="text-base font-extrabold text-[#09322C]">
+          {formatGbpPence(grandTotalPence)}
+        </div>
       </div>
 
       <form onSubmit={handleCheckout} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
