@@ -6,6 +6,10 @@ import { useRouter } from "next/navigation"
 import {
   ArrowLeft,
   CheckCircle2,
+  Coins,
+  Copy,
+  CreditCard,
+  Loader2,
   Lock,
   Minus,
   Plus,
@@ -19,11 +23,23 @@ import {
 import { toast } from "sonner"
 import { useRayvvinStore } from "../context/RayvvinStoreContext"
 import {
+  checkUkCryptoOrderStatus,
+  createUkCryptoSession,
   formatGbpPence,
   formatUkPostcode,
   submitUkCheckout,
+  switchCryptoNetwork,
   UK_DELIVERY_OPTIONS,
 } from "../data"
+
+const CRYPTO_NETWORKS = [
+  { id: "USDT.BEP20", name: "USDT (BSC - BEP20)" },
+  { id: "USDT.TRC20", name: "USDT (Tron - TRC20)" },
+  { id: "USDT.ERC20", name: "USDT (Ethereum - ERC20)" },
+  { id: "USDC.ERC20", name: "USDC (Ethereum - ERC20)" },
+  { id: "BTC", name: "Bitcoin (BTC)" },
+  { id: "ETH", name: "Ethereum (ETH)" },
+]
 
 export const UkCheckoutView: React.FC = () => {
   const router = useRouter()
@@ -56,6 +72,78 @@ export const UkCheckoutView: React.FC = () => {
   const [deliveryNote, setDeliveryNote] = useState("")
   const [promoInput, setPromoInput] = useState("")
   const [submitting, setSubmitting] = useState(false)
+  const [paymentMethod, setPaymentMethod] = useState<"uk_gbp" | "coinpayments">("uk_gbp")
+  const [selectedCoin, setSelectedCoin] = useState("USDT.BEP20")
+  const [cryptoBusy, setCryptoBusy] = useState(false)
+  const [cryptoSession, setCryptoSession] = useState<{
+    cart_id: string
+    invoice_id: string
+    currency: string
+    pay_address: string
+    pay_amount: string
+    qr_code: string
+  } | null>(null)
+
+  // Poll Medusa for CoinPayments / PayHelp webhook confirmation once a crypto invoice is open
+  useEffect(() => {
+    if (!cryptoSession?.cart_id) return
+    let active = true
+    const timer = setInterval(async () => {
+      try {
+        const st = await checkUkCryptoOrderStatus(cryptoSession.cart_id)
+        if (active && st.confirmed && st.order_id) {
+          clearInterval(timer)
+          clearBasket()
+          toast.success(`Crypto payment confirmed! Order #${st.display_id || ""} created.`)
+          router.push(`/order/confirmed/${encodeURIComponent(st.order_id)}`)
+        }
+      } catch {}
+    }, 4500)
+    return () => {
+      active = false
+      clearInterval(timer)
+    }
+  }, [cryptoSession?.cart_id, clearBasket, router])
+
+  const handleInitCrypto = async (coinOverride?: string) => {
+    const targetCoin = coinOverride || selectedCoin
+    if (!email.trim() || !firstName.trim() || !address1.trim() || !city.trim() || ukPostcode.trim().length < 4) {
+      toast.error("Complete your UK recipient name, email, street address, city, and postcode first.")
+      return
+    }
+    setCryptoBusy(true)
+    try {
+      if (cryptoSession?.cart_id) {
+        const switched = await switchCryptoNetwork(cryptoSession.cart_id, targetCoin)
+        setCryptoSession({
+          ...cryptoSession,
+          currency: targetCoin,
+          pay_address: switched.pay_address,
+          pay_amount: switched.pay_amount,
+          qr_code: switched.qr_code,
+        })
+      } else {
+        const created = await createUkCryptoSession({
+          email: email.trim().toLowerCase(),
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          phone: phone.trim(),
+          address1: address1.trim(),
+          address2: address2.trim(),
+          city: city.trim(),
+          county: county.trim(),
+          postcode: formatUkPostcode(ukPostcode),
+          currency: targetCoin,
+          items: items.map((i) => ({ variant_id: i.variantId, quantity: i.quantity })),
+        })
+        setCryptoSession(created)
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Could not generate CoinPayments deposit address.")
+    } finally {
+      setCryptoBusy(false)
+    }
+  }
 
   useEffect(() => {
     if (shopper) {
@@ -86,6 +174,10 @@ export const UkCheckoutView: React.FC = () => {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (paymentMethod === "coinpayments") {
+      await handleInitCrypto(selectedCoin)
+      return
+    }
     if (items.length === 0) {
       toast.error("Your UK basket is empty.")
       return
@@ -332,6 +424,162 @@ export const UkCheckoutView: React.FC = () => {
               />
             </div>
           </div>
+
+          {/* 3. Payment Method — UK GBP or CoinPayments Crypto */}
+          <div className="rounded-3xl border border-[#E6DFD3] bg-white p-6">
+            <h2 className="text-base font-extrabold text-[#0A2E28]">
+              3. Payment Method (£ GBP or Crypto)
+            </h2>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setPaymentMethod("uk_gbp")}
+                className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
+                  paymentMethod === "uk_gbp"
+                    ? "border-[#0A2E28] bg-[#EFF6F2]"
+                    : "border-[#E6DFD3] hover:border-[#1F6E5C]"
+                }`}
+              >
+                <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-[#1F6E5C]" />
+                <div>
+                  <div className="text-sm font-bold text-[#0A2E28]">UK GBP Checkout</div>
+                  <div className="mt-0.5 text-xs text-[#5B7069]">
+                    Standard £ GBP order · UK bank / card settlement
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaymentMethod("coinpayments")}
+                className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
+                  paymentMethod === "coinpayments"
+                    ? "border-[#0A2E28] bg-indigo-50/70"
+                    : "border-[#E6DFD3] hover:border-indigo-400"
+                }`}
+              >
+                <Coins className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+                <div>
+                  <div className="text-sm font-bold text-[#0A2E28]">
+                    Pay with Crypto (CoinPayments)
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#5B7069]">
+                    USDT (BEP20/TRC20/ERC20), USDC, BTC &amp; ETH
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            {paymentMethod === "coinpayments" && (
+              <div className="mt-5 space-y-4 rounded-2xl border border-[#E6DFD3] bg-[#FBF8F2] p-4 sm:p-5">
+                <div>
+                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#5B7069]">
+                    Select Cryptocurrency Network
+                  </label>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {CRYPTO_NETWORKS.map((coin) => (
+                      <button
+                        key={coin.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCoin(coin.id)
+                          if (cryptoSession?.cart_id) {
+                            handleInitCrypto(coin.id)
+                          }
+                        }}
+                        className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                          selectedCoin === coin.id
+                            ? "border-[#0A2E28] bg-[#0A2E28] text-white"
+                            : "border-[#DFD7C9] bg-white text-[#0A2E28] hover:border-[#1F6E5C]"
+                        }`}
+                      >
+                        {coin.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {cryptoBusy && (
+                  <div className="flex items-center justify-center gap-2 py-6 text-xs font-semibold text-[#5B7069]">
+                    <Loader2 className="h-4 w-4 animate-spin text-[#C9582B]" />
+                    Generating live CoinPayments deposit address…
+                  </div>
+                )}
+
+                {!cryptoBusy && cryptoSession && (
+                  <div className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-4">
+                    <div className="flex flex-col items-center gap-3 sm:flex-row">
+                      {cryptoSession.qr_code && (
+                        <img
+                          src={cryptoSession.qr_code}
+                          alt="CoinPayments QR Code"
+                          className="h-36 w-36 rounded-xl border border-[#E6DFD3] p-1.5"
+                        />
+                      )}
+                      <div className="w-full min-w-0 flex-1 space-y-2.5">
+                        <div>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B7069]">
+                            Deposit Address ({cryptoSession.currency})
+                          </span>
+                          <div className="mt-1 flex gap-1.5">
+                            <input
+                              type="text"
+                              readOnly
+                              value={cryptoSession.pay_address}
+                              className="w-full rounded-lg border border-[#DFD7C9] bg-[#FBF8F2] px-2.5 py-2 font-mono text-xs select-all outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(cryptoSession.pay_address)
+                                toast.success("Deposit address copied!")
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#0A2E28] px-3 text-xs font-bold text-white"
+                            >
+                              <Copy className="h-3.5 w-3.5" /> Copy
+                            </button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B7069]">
+                            Payment Amount
+                          </span>
+                          <div className="mt-1 flex gap-1.5">
+                            <input
+                              type="text"
+                              readOnly
+                              value={`${cryptoSession.pay_amount} ${cryptoSession.currency.split(".")[0]}`}
+                              className="w-full rounded-lg border border-[#DFD7C9] bg-[#FBF8F2] px-2.5 py-2 font-mono text-xs font-bold select-all outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(cryptoSession.pay_amount)
+                                toast.success("Amount copied!")
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#0A2E28] px-3 text-xs font-bold text-[#0A2E28]"
+                            >
+                              <Copy className="h-3.5 w-3.5" /> Copy
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-xl bg-indigo-50 px-3 py-2 text-[11px] font-semibold text-indigo-800">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Listening for on-chain confirmation… (Cart: {cryptoSession.cart_id.slice(-8)})
+                      </span>
+                      <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600" />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right: Basket Summary & Place GBP Order */}
@@ -451,12 +699,22 @@ export const UkCheckoutView: React.FC = () => {
 
             <button
               type="submit"
-              disabled={submitting}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#09322C] py-4 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#124A42] disabled:opacity-60"
+              disabled={submitting || cryptoBusy}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#C9582B] py-4 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#B24A21] disabled:opacity-60"
             >
-              <Lock className="h-4 w-4 text-[#9EE0C9]" />
+              {paymentMethod === "coinpayments" ? (
+                <Coins className="h-4 w-4 text-white" />
+              ) : (
+                <Lock className="h-4 w-4 text-white/90" />
+              )}
               <span>
-                {submitting
+                {paymentMethod === "coinpayments"
+                  ? cryptoBusy
+                    ? "Generating Crypto Invoice…"
+                    : cryptoSession
+                    ? `Refresh ${selectedCoin} Address`
+                    : `Pay with ${selectedCoin} — ${formatGbpPence(grandTotalPence)}`
+                  : submitting
                   ? "Confirming UK Order…"
                   : `Place Order — ${formatGbpPence(grandTotalPence)}`}
               </span>

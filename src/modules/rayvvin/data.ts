@@ -404,6 +404,67 @@ export async function submitUkCheckout(payload: {
   return json
 }
 
+export async function createUkCryptoSession(payload: {
+  email: string
+  firstName: string
+  lastName: string
+  phone: string
+  address1: string
+  address2: string
+  city: string
+  county: string
+  postcode: string
+  currency: string
+  items: Array<{ variant_id: string; quantity: number }>
+}) {
+  const res = await fetch(`${MEDUSA_URL}/store/uk-checkout/crypto-session`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Crypto session failed (HTTP ${res.status})`)
+  }
+  return json as {
+    success: boolean
+    cart_id: string
+    invoice_id: string
+    invoice_url?: string | null
+    currency: string
+    pay_address: string
+    pay_amount: string
+    qr_code: string
+  }
+}
+
+export async function switchCryptoNetwork(cartId: string, currency: string) {
+  const res = await fetch(`${MEDUSA_URL}/store/coinpayments/address`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ cart_id: cartId, currency }),
+  })
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Could not switch coin network (HTTP ${res.status})`)
+  }
+  const details = json.payment_session?.data?.payment_details || {}
+  return {
+    pay_address: details.payAddress || details.address || "",
+    pay_amount: String(details.payAmount || details.amount || ""),
+    qr_code: details.qrCode || "",
+  }
+}
+
+export async function checkUkCryptoOrderStatus(cartId: string) {
+  const res = await fetch(
+    `${MEDUSA_URL}/store/uk-checkout/crypto-status/${encodeURIComponent(cartId)}`
+  )
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json) return { confirmed: false }
+  return json as { confirmed: boolean; order_id?: string; display_id?: number }
+}
+
 export async function fetchMyUkOrders() {
   const sb = getStoreSupabase()
   const { data } = await sb.auth.getSession()
